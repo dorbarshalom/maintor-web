@@ -1,15 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="he" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Maintor — Industrial CMMS Built for Speed &amp; Collaboration</title>
-  <meta name="description" content="Maintor is a cloud-native CMMS for industrial plants. Real-time WhatsApp breakdown alerts, mobile-first technician app, and cross-company contractor collaboration — all in one platform." />
-  <meta name="keywords" content="Industrial CMMS, Preventative Maintenance Software, Recycling plant maintenance, Cross-account contractor management, WhatsApp CMMS alerts, breakdown maintenance software" />
+  <title>מיינטור — מערכת CMMS תעשייתית למהירות ושיתוף פעולה</title>
+  <meta name="description" content="מיינטור היא מערכת CMMS מבוססת ענן למפעלי תעשייה. התראות וואטסאפ בזמן אמת, אפליקציית טכנאים לנייד ושיתוף פעולה עם קבלנים — הכל בפלטפורמה אחת." />
+  <meta name="keywords" content="מערכת CMMS, תוכנת תחזוקה מונעת, תחזוקת מפעלים, ניהול קבלנים, התראות וואטסאפ, תחזוקת שבר" />
 
   <!-- Open Graph -->
-  <meta property="og:title" content="Maintor — Industrial Maintenance, Streamlined in Real Time" />
-  <meta property="og:description" content="Stop losing $253M/year to equipment downtime. Maintor gives your team instant WhatsApp breakdown alerts, seamless planned maintenance, and frictionless contractor collaboration." />
+  <meta property="og:title" content="מיינטור — תחזוקה תעשייתית, יעילה בזמן אמת" />
+  <meta property="og:description" content="מיינטור מעניקה לצוות שלך התראות וואטסאפ מיידיות על תקלות, תזמון תחזוקה מונעת חלק ושיתוף פעולה פשוט עם קבלני משנה חיצוניים." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://maintor.systems" />
 
@@ -22,6 +22,10 @@
 
   <!-- Inline favicon -->
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23FF5722'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' fill='white' font-size='20' font-weight='800' font-family='sans-serif'>M</text></svg>" />
+
+  <!-- Internationalization scripts -->
+  <script src="js/translations.js"></script>
+  <script src="js/i18n.js"></script>
 </head>
 <body>
 
@@ -36,13 +40,18 @@
       </a>
 
       <ul class="nav-links" role="list">
-        <li><a href="features.html" class="nav-link">Features</a></li>
-        <li><a href="industries.html" class="nav-link">Industries</a></li>
-        <li><a href="pricing.html" class="nav-link">Pricing</a></li>
-        <li><a href="#comparison" class="nav-link">Compare</a></li>
+        <li><a href="features.html" class="nav-link" data-i18n="nav-features">מאפיינים</a></li>
+        <li><a href="industries.html" class="nav-link" data-i18n="nav-industries">תעשיות</a></li>
+        <li><a href="pricing.html" class="nav-link" data-i18n="nav-pricing">מחירון</a></li>
+        <li><a href="#comparison" class="nav-link" data-i18n="nav-compare">השוואה</a></li>
       </ul>
 
-      <a href="#cta" class="btn btn-primary nav-cta btn-sm">Request Early Access</a>
+      <a href="https://app.maintor.systems?utm_source=site" class="btn btn-primary nav-cta btn-sm" data-i18n="nav-cta">בקש גישה מוקדמת</a>
+
+      <div class="lang-switcher">
+        <button class="lang-switcher-btn" data-lang="he">עב</button>
+        <button class="lang-switcher-btn" data-lang="en">EN</button>
+      </div>
 
       <button class="nav-hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
         <span></span><span></span><span></span>
@@ -51,11 +60,17 @@
 
     <!-- Mobile menu -->
     <div class="mobile-menu" id="mobile-menu" role="navigation">
-      <a href="features.html" class="nav-link">Features</a>
-      <a href="industries.html" class="nav-link">Industries</a>
-      <a href="pricing.html" class="nav-link">Pricing</a>
-      <a href="#comparison" class="nav-link">Compare</a>
-      <a href="#cta" class="btn btn-primary">Request Early Access</a>
+      <a href="features.html" class="nav-link" data-i18n="nav-features">מאפיינים</a>
+      <a href="industries.html" class="nav-link" data-i18n="nav-industries">תעשיות</a>
+      <a href="pricing.html" class="nav-link" data-i18n="nav-pricing">מחירון</a>
+      <a href="#comparison" class="nav-link" data-i18n="nav-compare">השוואה</a>
+      <a href="https://app.maintor.systems?utm_source=site" class="btn btn-primary" data-i18n="nav-cta">בקש גישה מוקדמת</a>
+      <div class="mobile-lang-switcher">
+        <div class="lang-switcher">
+          <button class="lang-switcher-btn" data-lang="he">עב</button>
+          <button class="lang-switcher-btn" data-lang="en">EN</button>
+        </div>
+      </div>
     </div>
   </nav>
 
@@ -75,45 +90,44 @@
           <!-- Content -->
           <div class="hero-content animate-on-scroll">
             <div class="hero-badge">
-              <span class="badge badge-orange">&#9889; Built for Heavy Industry</span>
+              <span class="badge badge-orange" data-i18n="hero-badge">⚡️ נבנה עבור תעשייה כבדה</span>
             </div>
 
             <h1 class="hero-title">
-              <span class="hero-title-line">Industrial Maintenance,</span>
-              <span class="hero-title-line hero-title-accent">Streamlined in</span>
-              <span class="hero-title-line hero-title-accent">Real Time.</span>
+              <span class="hero-title-line" data-i18n="hero-title-1">תחזוקה תעשייתית,</span>
+              <span class="hero-title-line hero-title-accent" data-i18n="hero-title-2">יעילה בזמן אמת.</span>
             </h1>
 
-            <p class="hero-description">
-              Fortune 500 companies lose <strong>$2.8 billion annually</strong> to unplanned downtime.
-              Maintor gives your team instant WhatsApp breakdown alerts, seamless planned maintenance scheduling,
-              and frictionless cross-company contractor collaboration — all from one platform.
+            <p class="hero-description" data-i18n="hero-desc" data-i18n-html="true">
+              חברות פורצ'ן 500 מפסידות <strong>2.8 מיליארד דולר בשנה</strong> בגלל השבתות לא מתוכננות.
+              מיינטור מעניקה לצוות שלך התראות וואטסאפ מיידיות על תקלות, תזמון תחזוקה מונעת חלק
+              ושיתוף פעולה פשוט עם קבלני משנה חיצוניים - הכל מפלטפורמה אחת.
             </p>
 
             <div class="hero-actions">
-              <a href="#cta" class="btn btn-primary btn-lg">
-                Request Early Access
+              <a href="https://app.maintor.systems?utm_source=site" class="btn btn-primary btn-lg" data-i18n="btn-early-access">
+                בקש גישה מוקדמת
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                   <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
               </a>
-              <a href="features.html" class="btn btn-secondary btn-lg">See How It Works</a>
+              <a href="features.html" class="btn btn-secondary btn-lg" data-i18n="btn-see-how">ראה איך זה עובד</a>
             </div>
 
             <div class="hero-social-proof">
               <div class="hero-proof-item">
                 <div class="hero-proof-dot" aria-hidden="true"></div>
-                Mobile-first technician app
+                <span data-i18n="hero-proof-mobile">אפליקציית טכנאי מותאמת לנייד</span>
               </div>
               <div class="hero-divider" aria-hidden="true"></div>
               <div class="hero-proof-item">
                 <div class="hero-proof-dot" aria-hidden="true"></div>
-                WhatsApp breakdown alerts
+                <span data-i18n="hero-proof-whatsapp">התראות וואטסאפ על תקלות</span>
               </div>
               <div class="hero-divider" aria-hidden="true"></div>
               <div class="hero-proof-item">
                 <div class="hero-proof-dot" aria-hidden="true"></div>
-                Cross-company collaboration
+                <span data-i18n="hero-proof-collab">שיתוף פעולה חוצה חברות</span>
               </div>
             </div>
           </div>
@@ -128,7 +142,7 @@
                   <div class="device-dot device-dot-red"></div>
                   <div class="device-dot device-dot-yellow"></div>
                   <div class="device-dot device-dot-green"></div>
-                  <div class="device-desktop-url">app.maintor.systems</div>
+                  <div class="device-desktop-url" data-i18n="mock-desktop-url">app.maintor.systems</div>
                 </div>
                 <div class="device-desktop-screen">
                   <div class="desktop-sidebar">
@@ -142,37 +156,37 @@
                     <div class="desktop-stat-row">
                       <div class="desktop-stat">
                         <div class="desktop-stat-val blue">12</div>
-                        <div class="desktop-stat-lbl">Planned Today</div>
+                        <div class="desktop-stat-lbl" data-i18n="mock-desktop-planned">מתוכנן להיום</div>
                       </div>
                       <div class="desktop-stat">
                         <div class="desktop-stat-val orange">3</div>
-                        <div class="desktop-stat-lbl">Active Breakdowns</div>
+                        <div class="desktop-stat-lbl" data-i18n="mock-desktop-breakdowns">תקלות פעילות</div>
                       </div>
                     </div>
                     <div class="desktop-table-header">
-                      <div class="desktop-th">Asset</div>
-                      <div class="desktop-th">Type</div>
-                      <div class="desktop-th">Status</div>
+                      <div class="desktop-th" data-i18n="mock-desktop-th-asset">נכס / מכונה</div>
+                      <div class="desktop-th" data-i18n="mock-desktop-th-type">סוג</div>
+                      <div class="desktop-th" data-i18n="mock-desktop-th-status">סטטוס</div>
                     </div>
                     <div class="desktop-row">
                       <div class="desktop-cell name">Conveyor Belt A3</div>
-                      <div class="desktop-cell"><span class="status-pill planned">Planned</span></div>
-                      <div class="desktop-cell"><span class="status-pill done">Done</span></div>
+                      <div class="desktop-cell"><span class="status-pill planned" data-i18n="mock-desktop-status-planned">מתוכנן</span></div>
+                      <div class="desktop-cell"><span class="status-pill done" data-i18n="mock-desktop-status-done">בוצע</span></div>
                     </div>
                     <div class="desktop-row">
                       <div class="desktop-cell name">Hydraulic Press #7</div>
-                      <div class="desktop-cell"><span class="status-pill breakdown">Breakdown</span></div>
-                      <div class="desktop-cell"><span class="status-pill breakdown">Active</span></div>
+                      <div class="desktop-cell"><span class="status-pill breakdown" data-i18n="mock-desktop-status-breakdown">תקלה</span></div>
+                      <div class="desktop-cell"><span class="status-pill breakdown" data-i18n="mock-desktop-status-active">פעיל</span></div>
                     </div>
                     <div class="desktop-row">
                       <div class="desktop-cell name">Compressor Unit 2</div>
-                      <div class="desktop-cell"><span class="status-pill planned">Planned</span></div>
-                      <div class="desktop-cell"><span class="status-pill planned">In Progress</span></div>
+                      <div class="desktop-cell"><span class="status-pill planned" data-i18n="mock-desktop-status-planned">מתוכנן</span></div>
+                      <div class="desktop-cell"><span class="status-pill planned" data-i18n="mock-desktop-status-progress">בתהליך</span></div>
                     </div>
                     <div class="desktop-row">
                       <div class="desktop-cell name">Shredder Line 1</div>
-                      <div class="desktop-cell"><span class="status-pill breakdown">Breakdown</span></div>
-                      <div class="desktop-cell"><span class="status-pill breakdown">Pending</span></div>
+                      <div class="desktop-cell"><span class="status-pill breakdown" data-i18n="mock-desktop-status-breakdown">תקלה</span></div>
+                      <div class="desktop-cell"><span class="status-pill breakdown" data-i18n="mock-desktop-status-pending">ממתין</span></div>
                     </div>
                   </div>
                 </div>
@@ -188,36 +202,36 @@
                 <div class="device-phone-screen">
                   <div class="phone-header">
                     <div>
-                      <div class="phone-header-title">My Tasks</div>
-                      <div class="phone-header-sub">3 active &middot; 1 urgent</div>
+                      <div class="phone-header-title" data-i18n="mock-phone-tasks">המשימות שלי</div>
+                      <div class="phone-header-sub" data-i18n="mock-phone-active-urgent" data-i18n-html="true">3 פעילות &middot; 1 דחופה</div>
                     </div>
                     <div style="width:26px;height:26px;border-radius:50%;background:var(--orange-dim);display:flex;align-items:center;justify-content:center;font-size:11px;">&#128276;</div>
                   </div>
                   <div class="phone-alert-banner">
                     <div class="phone-alert-icon">&#9889;</div>
-                    <div class="phone-alert-text">BREAKDOWN: Hydraulic Press #7 &mdash; Line 3 halted</div>
+                    <div class="phone-alert-text" data-i18n="mock-phone-alert" data-i18n-html="true">תקלה: מכבש הידראולי מס' 7 &mdash; קו 3 מושבת</div>
                   </div>
                   <div class="phone-ticket">
-                    <div class="phone-ticket-title">Monthly Inspection &mdash; Conveyor A3</div>
-                    <div class="phone-ticket-sub">Planned &middot; Due today &middot; Site B</div>
+                    <div class="phone-ticket-title" data-i18n="mock-phone-ticket-title" data-i18n-html="true">בדיקה חודשית &mdash; מסוע A3</div>
+                    <div class="phone-ticket-sub" data-i18n="mock-phone-ticket-sub" data-i18n-html="true">מתוכנן &middot; לביצוע היום &middot; אתר B</div>
                     <div class="phone-checklist-item">
                       <div class="checklist-box checked"></div>
-                      <span class="checklist-label done">Check belt tension</span>
+                      <span class="checklist-label done" data-i18n="mock-phone-chk-1">בדיקת מתיחת רצועה</span>
                     </div>
                     <div class="phone-checklist-item">
                       <div class="checklist-box checked"></div>
-                      <span class="checklist-label done">Lubricate rollers</span>
+                      <span class="checklist-label done" data-i18n="mock-phone-chk-2">גירוז גלגלות</span>
                     </div>
                     <div class="phone-checklist-item">
                       <div class="checklist-box"></div>
-                      <span class="checklist-label">Upload photo &mdash; motor coupling</span>
+                      <span class="checklist-label" data-i18n="mock-phone-chk-3" data-i18n-html="true">העלאת תמונה &mdash; מצמד מנוע</span>
                     </div>
                     <div class="phone-checklist-item">
                       <div class="checklist-box"></div>
-                      <span class="checklist-label">Sign off checklist</span>
+                      <span class="checklist-label" data-i18n="mock-phone-chk-4">חתימה על צ'קליסט</span>
                     </div>
                   </div>
-                  <div class="phone-action-btn">Complete &amp; Submit</div>
+                  <div class="phone-action-btn" data-i18n="mock-phone-submit">השלם ושלח</div>
                 </div>
                 <div class="device-phone-home-bar"></div>
               </div>
@@ -235,24 +249,24 @@
       <div class="container">
         <div class="stats-band-inner">
           <div class="stat-item animate-on-scroll">
-            <div class="stat-number">$<span class="counter" data-target="2.8">2.8</span>B</div>
-            <div class="stat-label">Lost annually by Fortune 500s to unplanned downtime</div>
-            <div class="stat-source">MaintainX Industry Report 2025</div>
+            <div class="stat-number" data-i18n="stat-1-val">2.8 מיליארד $</div>
+            <div class="stat-label" data-i18n="stat-1-lbl">אובדן שנתי של חברות פורצ'ן 500 כתוצאה מהשבתות לא מתוכננות</div>
+            <div class="stat-source" data-i18n="stat-1-src">דוח תעשייה MaintainX 2025</div>
           </div>
           <div class="stat-item animate-on-scroll animate-delay-1">
-            <div class="stat-number"><span class="counter" data-target="81">81</span>min</div>
-            <div class="stat-label">Average time to repair &mdash; up from 49 min two years ago</div>
-            <div class="stat-source">MaintainX Industry Report 2025</div>
+            <div class="stat-number" data-i18n="stat-2-val">81 דקות</div>
+            <div class="stat-label" data-i18n="stat-2-lbl" data-i18n-html="true">זמן תיקון ממוצע &mdash; עלייה מ-49 דקות לפני שנתיים</div>
+            <div class="stat-source" data-i18n="stat-2-src">דוח תעשייה MaintainX 2025</div>
           </div>
           <div class="stat-item animate-on-scroll animate-delay-2">
-            <div class="stat-number"><span class="counter" data-target="25">25</span></div>
-            <div class="stat-label">Unplanned incidents per facility per month &mdash; 326 hours/year</div>
-            <div class="stat-source">MaintainX Industry Report 2025</div>
+            <div class="stat-number" data-i18n="stat-3-val">25</div>
+            <div class="stat-label" data-i18n="stat-3-lbl" data-i18n-html="true">תקריות לא מתוכננות למפעל בחודש &mdash; 326 שעות בשנה</div>
+            <div class="stat-source" data-i18n="stat-3-src">דוח תעשייה MaintainX 2025</div>
           </div>
           <div class="stat-item animate-on-scroll animate-delay-3">
-            <div class="stat-number"><span class="counter" data-target="41">41</span>%</div>
-            <div class="stat-label">Of facilities still don&rsquo;t use a CMMS &mdash; running on spreadsheets</div>
-            <div class="stat-source">MaintainX Industry Report 2025</div>
+            <div class="stat-number" data-i18n="stat-4-val">41%</div>
+            <div class="stat-label" data-i18n="stat-4-lbl" data-i18n-html="true">מהמפעלים עדיין לא משתמשים ב-CMMS &mdash; עובדים עם גיליונות אקסל</div>
+            <div class="stat-source" data-i18n="stat-4-src">דוח תעשייה MaintainX 2025</div>
           </div>
         </div>
       </div>
@@ -264,11 +278,11 @@
     <section class="solutions-section" id="solutions" aria-label="Core workflows">
       <div class="container">
         <div class="section-header animate-on-scroll">
-          <span class="badge badge-orange">Dual-Track Workflow</span>
-          <h2 class="section-title">One Platform. Two Optimized Workflows.</h2>
-          <p class="section-subtitle">
-            Planned maintenance and emergency breakdown response are fundamentally different problems.
-            Maintor treats them that way — with dedicated workflows built for each.
+          <span class="badge badge-orange" data-i18n="sol-badge">תהליך עבודה כפול</span>
+          <h2 class="section-title" data-i18n="sol-title">פלטפורמה אחת. שני תהליכי עבודה מותאמים אישית.</h2>
+          <p class="section-subtitle" data-i18n="sol-subtitle">
+            תחזוקה מונעת ותגובה לתקלות חירום הן בעיות שונות לחלוטין.
+            מיינטור מטפלת בהן בהתאם — עם תהליכי עבודה ייעודיים לכל אחת.
           </p>
         </div>
 
@@ -278,35 +292,35 @@
           <div class="solution-card planned animate-on-scroll">
             <div class="solution-card-header">
               <div class="solution-card-icon" aria-hidden="true">&#128197;</div>
-              <h3 class="solution-card-title">Planned Maintenance</h3>
-              <p class="solution-card-desc">
-                Schedule periodic checkups before failures happen. Technicians follow interactive
-                checklists, upload per-task photo verification, and track their own labor time &mdash;
-                all from their phone on the factory floor.
+              <h3 class="solution-card-title" data-i18n="sol-planned-title">תחזוקה מונעת (PM)</h3>
+              <p class="solution-card-desc" data-i18n="sol-planned-desc" data-i18n-html="true">
+                תזמנת בדיקות תקופתיות לפני שמתרחשות תקלות. טכנאים עוקבים אחר צ'קליסטים
+                אינטראקטיביים, מעלים אימות תמונות לכל שלב, ומנהלים מעקב אחר שעות העבודה שלהם —
+                הכל מהנייד ברצפת הייצור.
               </p>
               <ul class="solution-features">
                 <li class="solution-feature">
                   <div class="feature-check" aria-hidden="true">&#10003;</div>
-                  Interactive task checklists with per-step photo uploads
+                  <span data-i18n="sol-planned-f1">צ'קליסטים אינטראקטיביים עם העלאת תמונות לכל שלב</span>
                 </li>
                 <li class="solution-feature">
                   <div class="feature-check" aria-hidden="true">&#10003;</div>
-                  Scheduled calendar with recurring tasks &amp; auto-assignment
+                  <span data-i18n="sol-planned-f2">לוח שנה מתוזמן עם משימות מחזוריות ושיוך אוטומטי</span>
                 </li>
                 <li class="solution-feature">
                   <div class="feature-check" aria-hidden="true">&#10003;</div>
-                  Labor time tracking per assignee, per ticket
+                  <span data-i18n="sol-planned-f3">מעקב אחר שעות עבודה לכל איש צוות וכרטיס עבודה</span>
                 </li>
                 <li class="solution-feature">
                   <div class="feature-check" aria-hidden="true">&#10003;</div>
-                  Compliance-ready audit trail export (ISO, food safety, pharma)
+                  <span data-i18n="sol-planned-f4">ייצוא היסטוריית פעולות לביקורת (ISO, בטיחות מזון, פארמה)</span>
                 </li>
               </ul>
             </div>
             <div class="solution-card-visual" aria-hidden="true">
               <div class="mini-calendar">
                 <div class="calendar-header">
-                  <span class="calendar-month">June 2026</span>
+                  <span class="calendar-month" data-i18n="sol-planned-month">יוני 2026</span>
                   <span class="calendar-nav">&#8249; &#8250;</span>
                 </div>
                 <div class="calendar-grid">
@@ -352,58 +366,58 @@
           <div class="solution-card breakdown animate-on-scroll animate-delay-1">
             <div class="solution-card-header">
               <div class="solution-card-icon" aria-hidden="true">&#9889;</div>
-              <h3 class="solution-card-title">Breakdown Response</h3>
-              <p class="solution-card-desc">
-                When a machine fails, every minute is lost revenue. Maintor&rsquo;s breakdown
-                workflow emphasizes speed &mdash; instant WhatsApp alerts to supervisors, mandatory
-                asset association, root cause cataloging, and live downtime tracking.
+              <h3 class="solution-card-title" data-i18n="sol-breakdown-title">תגובה לתקלות שבר</h3>
+              <p class="solution-card-desc" data-i18n="sol-breakdown-desc" data-i18n-html="true">
+                כאשר מכונה מושבתת, כל דקה היא הפסד כספי. תהליך העבודה של מיינטור במקרי תקלה
+                מתמקד במהירות — התראות וואטסאפ מיידיות למנהלים, קישור חובה לנכס, קטלוג סיבות שורש
+                ומעקב חי אחר זמני השבתה.
               </p>
               <ul class="solution-features">
                 <li class="solution-feature">
                   <div class="feature-check" aria-hidden="true">&#10003;</div>
-                  Instant WhatsApp notification to supervisors &amp; on-call team
+                  <span data-i18n="sol-breakdown-f1">התראות וואטסאפ מיידיות למנהלים ולצוות הכונן</span>
                 </li>
                 <li class="solution-feature">
                   <div class="feature-check" aria-hidden="true">&#10003;</div>
-                  Mandatory asset association &amp; root cause catalog
+                  <span data-i18n="sol-breakdown-f2">קישור חובה לנכס וקטלוג סיבות שורש של התקלה</span>
                 </li>
                 <li class="solution-feature">
                   <div class="feature-check" aria-hidden="true">&#10003;</div>
-                  Automatic downtime calculation to the minute
+                  <span data-i18n="sol-breakdown-f3">חישוב אוטומטי של זמן השבתה לרמת הדקה</span>
                 </li>
                 <li class="solution-feature">
                   <div class="feature-check" aria-hidden="true">&#10003;</div>
-                  OEE-ready downtime &amp; labor cost reports
+                  <span data-i18n="sol-breakdown-f4">דוחות זמני השבתה ועלויות עבודה מותאמים לחישוב OEE</span>
                 </li>
               </ul>
             </div>
             <div class="solution-card-visual" aria-hidden="true">
               <div class="mini-breakdown">
                 <div class="breakdown-header">
-                  <span class="breakdown-severity critical">Critical</span>
+                  <span class="breakdown-severity critical" data-i18n="sol-breakdown-critical">קריטי</span>
                   <span class="breakdown-title">Hydraulic Press #7</span>
                 </div>
                 <div class="breakdown-meta">
                   <div class="breakdown-meta-row">
-                    <span class="breakdown-meta-key">Asset</span>
+                    <span class="breakdown-meta-key" data-i18n="sol-breakdown-meta-asset">נכס</span>
                     <span class="breakdown-meta-val">HP-07 / Line 3</span>
                   </div>
                   <div class="breakdown-meta-row">
-                    <span class="breakdown-meta-key">Root Cause</span>
+                    <span class="breakdown-meta-key" data-i18n="sol-breakdown-meta-root">סיבת שורש</span>
                     <span class="breakdown-meta-val">Seal failure &mdash; hydraulic leak</span>
                   </div>
                   <div class="breakdown-meta-row">
-                    <span class="breakdown-meta-key">Assigned</span>
+                    <span class="breakdown-meta-key" data-i18n="sol-breakdown-meta-assigned">משויך אל</span>
                     <span class="breakdown-meta-val">M. Cohen, R. Levy</span>
                   </div>
                   <div class="breakdown-meta-row">
-                    <span class="breakdown-meta-key">WA Alert</span>
-                    <span class="breakdown-meta-val orange">Sent &middot; 2 min ago</span>
+                    <span class="breakdown-meta-key" data-i18n="sol-breakdown-meta-alert">התראת וואטסאפ</span>
+                    <span class="breakdown-meta-val orange" data-i18n="sol-breakdown-meta-sent">נשלח · לפני 2 דק'</span>
                   </div>
                 </div>
                 <div class="breakdown-timer">
                   <div class="breakdown-timer-val" id="breakdown-timer">00:47:23</div>
-                  <div class="breakdown-timer-label">Machine downtime &mdash; live counter</div>
+                  <div class="breakdown-timer-label" data-i18n="sol-breakdown-live-lbl">זמן השבתת מכונה — מונה חי</div>
                 </div>
               </div>
             </div>
@@ -423,13 +437,13 @@
           <!-- Content -->
           <div class="whatsapp-content animate-on-scroll">
             <div class="section-header">
-              <span class="badge badge-dark" style="color: #25D366; border-color: rgba(37,211,102,0.2); background: rgba(37,211,102,0.08);">
-                &#9679; WhatsApp Alert Engine
+              <span class="badge badge-dark" style="color: #25D366; border-color: rgba(37,211,102,0.2); background: rgba(37,211,102,0.08);" data-i18n="wa-badge">
+                &#9679; מנוע התראות וואטסאפ
               </span>
-              <h2 class="section-title">Critical breakdowns delivered in under 60 seconds.</h2>
-              <p class="section-subtitle">
-                No app to open. No email to check. When a machine goes down, the right person
-                gets a structured WhatsApp message with a one-tap link directly to the breakdown ticket.
+              <h2 class="section-title" data-i18n="wa-title">דיווח על תקלות קריטיות נמסר בפחות מ-60 שניות.</h2>
+              <p class="section-subtitle" data-i18n="wa-subtitle">
+                אין צורך לפתוח אפליקציה או לבדוק אימייל. כשמכונה מושבתת, האדם הנכון
+                מקבל הודעת וואטסאפ מובנית עם קישור בלחיצה אחת ישירות לכרטיס התקלה.
               </p>
             </div>
 
@@ -437,22 +451,22 @@
               <div class="timeline-item animate-on-scroll animate-delay-1">
                 <div class="timeline-step orange">1</div>
                 <div>
-                  <div class="timeline-title">Technician files a breakdown ticket</div>
-                  <div class="timeline-desc">Any team member opens Maintor mobile, selects the failed asset, and submits the breakdown in under 90 seconds.</div>
+                  <div class="timeline-title" data-i18n="wa-step-1-title">הטכנאי פותח כרטיס תקלה</div>
+                  <div class="timeline-desc" data-i18n="wa-step-1-desc">כל חבר צוות פותח את מיינטור בנייד, בוחר את המכונה התקולה ומדווח על התקלה בפחות מ-90 שניות.</div>
                 </div>
               </div>
               <div class="timeline-item animate-on-scroll animate-delay-2">
                 <div class="timeline-step blue">2</div>
                 <div>
-                  <div class="timeline-title">Maintor fires a WhatsApp notification</div>
-                  <div class="timeline-desc">Configured supervisors and on-call personnel receive a structured alert template &mdash; asset, location, severity, and a one-tap ticket link.</div>
+                  <div class="timeline-title" data-i18n="wa-step-2-title">מיינטור שולחת הודעת וואטסאפ</div>
+                  <div class="timeline-desc" data-i18n="wa-step-2-desc">מנהלים ואנשי צוות כוננים מקבלים התראה מובנית — נכס, מיקום, רמת דחיפות וקישור מהיר לכרטיס התקלה.</div>
                 </div>
               </div>
               <div class="timeline-item animate-on-scroll animate-delay-3">
                 <div class="timeline-step green">3</div>
                 <div>
-                  <div class="timeline-title">Response begins in under 5 minutes</div>
-                  <div class="timeline-desc">vs. the industry average of 81 minutes when relying on email or manual escalation. That&rsquo;s a <strong>94% reduction in response time.</strong></div>
+                  <div class="timeline-title" data-i18n="wa-step-3-title">התחלת טיפול בפחות מ-5 דקות</div>
+                  <div class="timeline-desc" data-i18n="wa-step-3-desc" data-i18n-html="true">לעומת ממוצע תעשייתי של 81 דקות בהסתמכות על אימייל או הסלמה ידנית. זהו <strong>חיסכון של 94% בזמן התגובה.</strong></div>
                 </div>
               </div>
             </div>
@@ -469,22 +483,22 @@
                   <span class="wa-back">&#8249;</span>
                   <div class="wa-contact-avatar">M</div>
                   <div class="wa-contact-info">
-                    <div class="wa-contact-name">Maintor Alerts</div>
-                    <div class="wa-contact-sub">Business account &middot; online</div>
+                    <div class="wa-contact-name" data-i18n="wa-mock-contact">התראות מיינטור</div>
+                    <div class="wa-contact-sub" data-i18n="wa-mock-verified">חשבון עסקי · מחובר</div>
                   </div>
                 </div>
                 <div class="wa-chat">
                   <div class="wa-msg">
-                    <div class="wa-msg-header">&#9889; BREAKDOWN ALERT</div>
+                    <div class="wa-msg-header" data-i18n="wa-mock-header">⚡️ התראת תקלה קריטית</div>
                     <div class="wa-msg-body">
-                      <strong>Asset:</strong> Hydraulic Press #7<br/>
-                      <strong>Site:</strong> Plant B &mdash; Line 3<br/>
-                      <strong>Filed by:</strong> M. Cohen<br/>
-                      <strong>Severity:</strong> Critical<br/>
-                      <strong>Time down:</strong> 14:32
+                      <strong data-i18n="wa-mock-body-asset">מכונה:</strong> Hydraulic Press #7<br/>
+                      <strong data-i18n="wa-mock-body-site">אתר:</strong> Plant B &mdash; Line 3<br/>
+                      <strong data-i18n="wa-mock-body-by">דווח ע"י:</strong> M. Cohen<br/>
+                      <strong data-i18n="wa-mock-body-severity">דחיפות:</strong> <span data-i18n="wa-mock-body-severity-val">קריטי</span><br/>
+                      <strong data-i18n="wa-mock-body-time">זמן השבתה:</strong> 14:32
                     </div>
-                    <div class="wa-msg-link">
-                      &#128279; Open Ticket #BD-2247
+                    <div class="wa-msg-link" data-i18n="wa-mock-body-open">
+                      🔗 פתח כרטיס #BD-2247
                     </div>
                     <div class="wa-msg-footer">
                       14:32 <span class="wa-delivered-check">&#10003;&#10003;</span>
@@ -510,65 +524,65 @@
     <section class="collaboration-section" id="collaboration">
       <div class="container">
         <div class="section-header animate-on-scroll">
-          <span class="badge badge-blue">Primary Differentiator</span>
-          <h2 class="section-title">Invite Contractors. Not Their Invoices.</h2>
-          <p class="section-subtitle">
-            88% of industrial facilities outsource maintenance work. Yet every other CMMS charges you
-            a full seat for each external contractor. Maintor&rsquo;s Account-to-Account invitations
-            change that entirely &mdash; at zero extra cost.
+          <span class="badge badge-blue" data-i18n="collab-badge">מבדל מרכזי</span>
+          <h2 class="section-title" data-i18n="collab-title">הזמן קבלנים. לא את החשבוניות שלהם.</h2>
+          <p class="section-subtitle" data-i18n="collab-subtitle">
+            88% ממפעלי התעשייה מייצאים עבודות תחזוקה לקבלנים חיצוניים. אך כל מערכת CMMS אחרת מחייבת אתכם
+            בתשלום מלא על רישיון עבור כל קבלן חיצוני. שיטת ההזמנות מחשבון לחשבון של מיינטור משנה את זה לחלוטין —
+            ללא עלות נוספת.
           </p>
         </div>
 
         <div class="collab-diagram animate-on-scroll">
           <div class="collab-row">
             <div class="collab-account">
-              <div class="collab-account-label blue">Account A &mdash; Industrial Plant</div>
+              <div class="collab-account-label blue" data-i18n="collab-acc-a">חשבון A — מפעל תעשייתי</div>
               <div class="collab-account-name">Greenfield Recycling Ltd.</div>
-              <div class="collab-account-sub">Owner of 3 facilities &middot; 45 internal users</div>
+              <div class="collab-account-sub" data-i18n="collab-acc-a-sub" data-i18n-html="true">בעלים של 3 מתקנים &middot; 45 משתמשים פנימיים</div>
               <div class="collab-users">
-                <span class="collab-user-chip">&#128100; Plant Owner</span>
-                <span class="collab-user-chip">&#128100; Site Manager</span>
-                <span class="collab-user-chip">&#128100; Supervisor</span>
+                <span class="collab-user-chip" data-i18n="collab-acc-a-u1">&#128100; בעל המפעל</span>
+                <span class="collab-user-chip" data-i18n="collab-acc-a-u2">&#128100; מנהל אתר</span>
+                <span class="collab-user-chip" data-i18n="collab-acc-a-u3">&#128100; מפקח</span>
               </div>
             </div>
 
             <div class="collab-arrow-center">
               <div class="arrow-h"></div>
-              <div class="arrow-label">Invites</div>
+              <div class="arrow-label" data-i18n="collab-invites">מזמין את</div>
               <div class="arrow-h"></div>
             </div>
 
             <div class="collab-account">
-              <div class="collab-account-label orange">Account B &mdash; External Provider</div>
+              <div class="collab-account-label orange" data-i18n="collab-acc-b">חשבון B — ספק חיצוני</div>
               <div class="collab-account-name">ProMech Engineering</div>
-              <div class="collab-account-sub">Service provider &middot; Their own Maintor account</div>
+              <div class="collab-account-sub" data-i18n="collab-acc-b-sub">ספק שירות &middot; חשבון מיינטור משלו</div>
               <div class="collab-users">
-                <span class="collab-user-chip">&#128100; Agency Admin</span>
-                <span class="collab-user-chip">&#128100; Lead Engineer</span>
-                <span class="collab-user-chip">&#128100; Field Tech</span>
+                <span class="collab-user-chip" data-i18n="collab-acc-b-u1">&#128100; מנהל סוכנות</span>
+                <span class="collab-user-chip" data-i18n="collab-acc-b-u2">&#128100; מהנדס ראשי</span>
+                <span class="collab-user-chip" data-i18n="collab-acc-b-u3">&#128100; טכנאי שטח</span>
               </div>
             </div>
           </div>
 
-          <div class="collab-caption">
-            ProMech engineers get assigned site-specific roles &mdash; no extra licenses required
+          <div class="collab-caption" data-i18n="collab-caption">
+            מהנדסי ProMech מקבלים הרשאות ספציפיות לאתר — ללא צורך ברישיונות נוספים
           </div>
 
           <div class="collab-sites">
             <div class="collab-site">
               <div class="site-icon">&#127981;</div>
-              <div class="site-name">Tel Aviv Plant</div>
-              <span class="site-access consultant">Consultant</span>
+              <div class="site-name" data-i18n="collab-site-1">מפעל תל אביב</div>
+              <span class="site-access consultant" data-i18n="collab-role-consultant">יועץ</span>
             </div>
             <div class="collab-site">
               <div class="site-icon">&#9851;</div>
-              <div class="site-name">Haifa Recycling</div>
-              <span class="site-access tech">Technician</span>
+              <div class="site-name" data-i18n="collab-site-2">מיחזור חיפה</div>
+              <span class="site-access tech" data-i18n="collab-role-tech">טכנאי</span>
             </div>
             <div class="collab-site">
               <div class="site-icon">&#128295;</div>
-              <div class="site-name">Ashdod Port Site</div>
-              <span class="site-access consultant">Consultant</span>
+              <div class="site-name" data-i18n="collab-site-3">אתר נמל אשדוד</div>
+              <span class="site-access consultant" data-i18n="collab-role-consultant">יועץ</span>
             </div>
           </div>
         </div>
@@ -581,44 +595,44 @@
     <section class="features-section" id="features">
       <div class="container">
         <div class="section-header animate-on-scroll">
-          <span class="badge badge-orange">Platform Capabilities</span>
-          <h2 class="section-title">Everything industrial maintenance demands.</h2>
-          <p class="section-subtitle">
-            Built on Cloudflare Workers &mdash; serverless, globally distributed infrastructure delivering
-            sub-second response times even from the factory floor.
+          <span class="badge badge-orange" data-i18n="feats-badge">יכולות הפלטפורמה</span>
+          <h2 class="section-title" data-i18n="feats-title">כל מה שתחזוקה תעשייתית דורשת.</h2>
+          <p class="section-subtitle" data-i18n="feats-subtitle" data-i18n-html="true">
+            נבנה על גבי Cloudflare Workers &mdash; תשתית Serverless מבוזרת גלובלית המספקת זמני
+            תגובה של פחות משנייה, אפילו מרצפת הייצור.
           </p>
         </div>
 
         <div class="features-grid-6">
           <div class="feature-card animate-on-scroll">
             <div class="feature-card-icon" style="background: var(--blue-dim);" aria-hidden="true">&#128241;</div>
-            <h3 class="feature-card-title">Mobile-First Technician App</h3>
-            <p class="feature-card-desc">Large tap targets, offline-resilient logging, and a UI so simple it requires zero onboarding. Built exclusively for the factory floor, not a browser port.</p>
+            <h3 class="feature-card-title" data-i18n="feat-1-title">אפליקציה ייעודית לטכנאים</h3>
+            <p class="feature-card-desc" data-i18n="feat-1-desc">כפתורים גדולים, עבודה ללא קליטה (אופליין), וממשק כל כך פשוט שאינו מצריך הדרכה כלל. נבנה במיוחד לעבודה בשטח ולא כהתאמה של אתר אינטרנט.</p>
           </div>
           <div class="feature-card animate-on-scroll animate-delay-1">
             <div class="feature-card-icon" style="background: var(--orange-dim);" aria-hidden="true">&#128187;</div>
-            <h3 class="feature-card-title">Admin Command Center</h3>
-            <p class="feature-card-desc">Comprehensive desktop dashboard with scheduling calendars, custom data columns, filterable asset tables, and full role management (Owner, Admin, Site Manager).</p>
+            <h3 class="feature-card-title" data-i18n="feat-2-title">מרכז שליטה למנהלים</h3>
+            <p class="feature-card-desc" data-i18n="feat-2-desc">לוח בקרה מקיף למחשב שולחני הכולל יומני משימות, עמודות נתונים מותאמות אישית, טבלאות נכסים מתקדמות וניהול תפקידים מלא (בעלים, מנהל, מנהל אתר).</p>
           </div>
           <div class="feature-card animate-on-scroll animate-delay-2">
             <div class="feature-card-icon" style="background: rgba(37,211,102,0.1);" aria-hidden="true">&#128172;</div>
-            <h3 class="feature-card-title">WhatsApp Notification Engine</h3>
-            <p class="feature-card-desc">Configurable template-based alerts sent directly to WhatsApp. No app install required from recipients. Critical breakdowns demand immediate attention, not inbox scanning.</p>
+            <h3 class="feature-card-title" data-i18n="feat-3-title">מנוע התראות וואטסאפ</h3>
+            <p class="feature-card-desc" data-i18n="feat-3-desc">התראות מבוססות תבנית ישירות לוואטסאפ. אין צורך בהתקנת אפליקציה למקבלי ההודעה. תקלות קריטיות דורשות התייחסות מיידית, לא סריקה של תיבת המייל.</p>
           </div>
           <div class="feature-card animate-on-scroll animate-delay-3">
             <div class="feature-card-icon" style="background: var(--blue-dim);" aria-hidden="true">&#129309;</div>
-            <h3 class="feature-card-title">Account-to-Account Invitations</h3>
-            <p class="feature-card-desc">Invite external contractors or consultants directly from their own Maintor account to collaborate on your sites &mdash; with role-scoped access and zero additional seat costs.</p>
+            <h3 class="feature-card-title" data-i18n="feat-4-title">הזמנות מחשבון לחשבון</h3>
+            <p class="feature-card-desc" data-i18n="feat-4-desc">הזמינו קבלנים או יועצים חיצוניים ישירות מחשבון המיינטור שלהם לעבודה משותפת באתרים שלכם — עם הרשאות מוגדרות ותשלום אפס על רישיונות נוספים.</p>
           </div>
           <div class="feature-card animate-on-scroll animate-delay-1">
             <div class="feature-card-icon" style="background: rgba(255,193,7,0.1);" aria-hidden="true">&#9201;</div>
-            <h3 class="feature-card-title">Precision Labor &amp; Downtime Tracking</h3>
-            <p class="feature-card-desc">Captures start/end times and duration per assignee on every ticket. Automatically calculates exact machine downtime in minutes for accurate OEE reporting.</p>
+            <h3 class="feature-card-title" data-i18n="feat-5-title">מעקב מדויק אחר עבודה והשבתה</h3>
+            <p class="feature-card-desc" data-i18n="feat-5-desc">תיעוד זמני התחלה וסיום ומשך עבודה לכל איש צוות בכל כרטיס. חישוב אוטומטי ומדויק של זמני השבתת מכונות לצורך הפקת דוחות OEE.</p>
           </div>
           <div class="feature-card animate-on-scroll animate-delay-2">
             <div class="feature-card-icon" style="background: rgba(156,39,176,0.08);" aria-hidden="true">&#128202;</div>
-            <h3 class="feature-card-title">Compliance Audit Trails</h3>
-            <p class="feature-card-desc">Every maintenance action is logged with timestamps, photo evidence, and technician sign-offs &mdash; export-ready for ISO, food safety, or pharmaceutical compliance audits.</p>
+            <h3 class="feature-card-title" data-i18n="feat-6-title">תיעוד והיסטוריה לביקורת</h3>
+            <p class="feature-card-desc" data-i18n="feat-6-desc">כל פעולת תחזוקה מתועדת עם חותמות זמן, הוכחות בתמונה וחתימת טכנאי — מוכן לייצוא לביקורות תאימות ותקני ISO, בטיחות מזון או פארמה.</p>
           </div>
         </div>
       </div>
@@ -630,11 +644,11 @@
     <section class="industries-section" id="industries">
       <div class="container">
         <div class="section-header animate-on-scroll">
-          <span class="badge badge-orange">Industries We Serve</span>
-          <h2 class="section-title">Purpose-built for your sector.</h2>
-          <p class="section-subtitle">
-            Different industries have different maintenance pain points.
-            Maintor is designed to adapt to yours.
+          <span class="badge badge-orange" data-i18n="ind-badge">תעשיות שאנו משרתים</span>
+          <h2 class="section-title" data-i18n="ind-title">מותאם במיוחד למגזר שלך.</h2>
+          <p class="section-subtitle" data-i18n="ind-subtitle">
+            לתעשיות שונות יש בעיות תחזוקה שונות.
+            מיינטור מתוכננת להתאים בדיוק לצרכים שלך.
           </p>
         </div>
 
@@ -642,15 +656,14 @@
           <a href="industries.html#recycling" class="industry-card recycling animate-on-scroll">
             <div class="industry-card-header">
               <div class="industry-card-icon" aria-hidden="true">&#9851;</div>
-              <h3 class="industry-card-title">Recycling &amp; Waste Management</h3>
-              <p class="industry-card-desc">
-                Dust, vibration, and relentless wear are constants. When a shredder or conveyor line
-                goes down, you lose throughput by the minute. Maintor&rsquo;s instant breakdown alerts
-                and live downtime tracking are built for your environment.
+              <h3 class="industry-card-title" data-i18n="ind-recycling-title">מיחזור וניהול פסולת</h3>
+              <p class="industry-card-desc" data-i18n="ind-recycling-desc">
+                אבק, רעידות ובלאי בלתי פוסק הם חלק מהשגרה. כששredder או קו מסוע מושבתים, אתם מאבדים
+                תפוקה בכל דקה. התראות השבר המיידיות של מיינטור ומעקב השבתה חי נבנו בדיוק לסביבה שלכם.
               </p>
             </div>
             <div class="industry-card-footer">
-              <span>Explore use case</span>
+              <span data-i18n="ind-explore-usecase">חקור מקרה בוחן</span>
               <span>&#8594;</span>
             </div>
           </a>
@@ -658,15 +671,15 @@
           <a href="industries.html#food" class="industry-card food animate-on-scroll animate-delay-1">
             <div class="industry-card-header">
               <div class="industry-card-icon" aria-hidden="true">&#127981;</div>
-              <h3 class="industry-card-title">Food &amp; Beverage / Pharma</h3>
-              <p class="industry-card-desc">
-                Scheduled preventive maintenance is regulatory, not optional.
-                Photo-verified checklists, hygiene audit logs, and compliance-ready reports keep
-                your facility inspection-ready at all times.
+              <h3 class="industry-card-title" data-i18n="ind-food-title">מזון ומשקאות / פארמה</h3>
+              <p class="industry-card-desc" data-i18n="ind-food-desc">
+                תחזוקה מונעת מתוזמנת היא חובה רגולטורית, לא רשות.
+                צ'קליסטים עם אימות תמונות, יומני ביקורת היגיינה ודוחות מוכנים לביקורת שומרים על
+                המפעל שלכם מוכן לבדיקה בכל עת.
               </p>
             </div>
             <div class="industry-card-footer">
-              <span>Explore use case</span>
+              <span data-i18n="ind-explore-usecase">חקור מקרה בוחן</span>
               <span>&#8594;</span>
             </div>
           </a>
@@ -674,15 +687,15 @@
           <a href="industries.html#contractors" class="industry-card consultants animate-on-scroll animate-delay-2">
             <div class="industry-card-header">
               <div class="industry-card-icon" aria-hidden="true">&#128295;</div>
-              <h3 class="industry-card-title">Maintenance Contractors &amp; Consultants</h3>
-              <p class="industry-card-desc">
-                Manage maintenance across multiple client sites from one Maintor account.
-                Get invited by clients, assign your engineers per site, and deliver transparent
-                work reports &mdash; no extra seat licenses for you or your clients.
+              <h3 class="industry-card-title" data-i18n="ind-contractors-title">קבלני תחזוקה ויועצים</h3>
+              <p class="industry-card-desc" data-i18n="ind-contractors-desc">
+                נהלו את פעילות התחזוקה במספר אתרי לקוחות שונים מחשבון מיינטור יחיד.
+                קבלו הזמנה מלקוחות, שייכו את הטכנאים שלכם לכל אתר, והציגו דוחות עבודה שקופים —
+                ללא עלויות רישיון נוספות לכם או ללקוחות.
               </p>
             </div>
             <div class="industry-card-footer">
-              <span>Explore use case</span>
+              <span data-i18n="ind-explore-usecase">חקור מקרה בוחן</span>
               <span>&#8594;</span>
             </div>
           </a>
@@ -696,12 +709,12 @@
     <section class="comparison-section" id="comparison">
       <div class="container">
         <div class="section-header dark-section animate-on-scroll" style="margin-bottom: 48px;">
-          <span class="badge badge-dark">How We Compare</span>
-          <h2 class="section-title">Built differently. For good reason.</h2>
-          <p class="section-subtitle">
-            Most CMMS platforms are built for IT managers, not for the factory floor.
-            Maintor is built for industrial operations teams who need speed, mobile-first UX,
-            and real collaboration infrastructure.
+          <span class="badge badge-dark" data-i18n="comp-badge">איך אנחנו בהשוואה</span>
+          <h2 class="section-title" data-i18n="comp-title">נבנה אחרת. מסיבות טובות.</h2>
+          <p class="section-subtitle" data-i18n="comp-subtitle">
+            רוב מערכות ה-CMMS נבנות עבור מנהלי מערכות מידע, לא עבור רצפת הייצור.
+            מיינטור נבנתה עבור צוותי תפעול תעשייתיים שצריכים מהירות, חוויית משתמש מותאמת לנייד,
+            ותשתית שיתוף פעולה אמיתית.
           </p>
         </div>
 
@@ -709,7 +722,7 @@
           <table class="comparison-table">
             <thead>
               <tr>
-                <th style="min-width: 180px;">Feature</th>
+                <th style="min-width: 180px;" data-i18n="comp-th-feat">מאפיין</th>
                 <th class="maintor-col">Maintor.systems</th>
                 <th>AnyMaint</th>
                 <th>Limble CMMS</th>
@@ -718,51 +731,51 @@
             </thead>
             <tbody>
               <tr>
-                <td class="feature-name">WhatsApp Breakdown Alerts</td>
-                <td class="maintor-col"><span class="check-yes">&#10003;</span> Native configurable templates</td>
-                <td><span class="check-no">&#10007;</span> Email / SMS only</td>
-                <td><span class="check-no">&#10007;</span> Email / SMS only</td>
-                <td><span class="check-no">&#10007;</span> In-app push only</td>
+                <td class="feature-name" data-i18n="comp-f1-name">התראות וואטסאפ על תקלות</td>
+                <td class="maintor-col" data-i18n="comp-f1-val"><span class="check-yes">&#10003;</span> תבניות מובנות הניתנות להגדרה</td>
+                <td data-i18n="comp-f1-other"><span class="check-no">&#10007;</span> אימייל / SMS בלבד</td>
+                <td data-i18n="comp-f1-other"><span class="check-no">&#10007;</span> אימייל / SMS בלבד</td>
+                <td data-i18n="comp-f1-other-app"><span class="check-no">&#10007;</span> התראות באפליקציה בלבד</td>
               </tr>
               <tr>
-                <td class="feature-name">Cross-Account Collaboration</td>
-                <td class="maintor-col"><span class="check-yes">&#10003;</span> Native Account-to-Account invites</td>
-                <td><span class="check-partial">&#9680;</span> Guest portals only</td>
-                <td><span class="check-partial">&#9680;</span> Basic vendor portal</td>
-                <td><span class="check-partial">&#9680;</span> Limited vendor actions</td>
+                <td class="feature-name" data-i18n="comp-f2-name">שיתוף פעולה חוצה חברות</td>
+                <td class="maintor-col" data-i18n="comp-f2-val"><span class="check-yes">&#10003;</span> הזמנות מובנות מחשבון לחשבון</td>
+                <td data-i18n="comp-f2-other-guest"><span class="check-partial">&#9680;</span> פורטלי אורחים בלבד</td>
+                <td data-i18n="comp-f2-other-vendor"><span class="check-partial">&#9680;</span> פורטל ספקים בסיסי</td>
+                <td data-i18n="comp-f2-other-limit"><span class="check-partial">&#9680;</span> פעולות קבלן מוגבלות</td>
               </tr>
               <tr>
-                <td class="feature-name">External Contractor Licensing</td>
-                <td class="maintor-col"><span class="check-yes">&#10003;</span> Free via Account-to-Account invite</td>
-                <td><span class="check-no">&#10007;</span> Full seat cost required</td>
-                <td><span class="check-no">&#10007;</span> Full seat cost required</td>
-                <td><span class="check-no">&#10007;</span> Full seat cost required</td>
+                <td class="feature-name" data-i18n="comp-f3-name">רישוי קבלנים חיצוניים</td>
+                <td class="maintor-col" data-i18n="comp-f3-val"><span class="check-yes">&#10003;</span> חינם דרך הזמנה מחשבון לחשבון</td>
+                <td data-i18n="comp-f3-other"><span class="check-no">&#10007;</span> נדרש תשלום מלא על רישיון משתמש</td>
+                <td data-i18n="comp-f3-other"><span class="check-no">&#10007;</span> נדרש תשלום מלא על רישיון משתמש</td>
+                <td data-i18n="comp-f3-other"><span class="check-no">&#10007;</span> נדרש תשלום מלא על רישיון משתמש</td>
               </tr>
               <tr>
-                <td class="feature-name">Mobile Technician UX</td>
-                <td class="maintor-col"><span class="check-yes">&#10003;</span> Purpose-built, zero training</td>
-                <td><span class="check-partial">&#9680;</span> Responsive web</td>
-                <td><span class="check-partial">&#9680;</span> Feature-rich, can be cluttered</td>
-                <td><span class="check-partial">&#9680;</span> Good but requires onboarding</td>
+                <td class="feature-name" data-i18n="comp-f4-name">חוויית משתמש טכנאי בנייד</td>
+                <td class="maintor-col" data-i18n="comp-f4-val"><span class="check-yes">&#10003;</span> ייעודית למטרה, ללא צורך בהדרכה</td>
+                <td data-i18n="comp-f4-other-web"><span class="check-partial">&#9680;</span> אתר רספונסיבי בלבד</td>
+                <td data-i18n="comp-f4-other-cluttered"><span class="check-partial">&#9680;</span> עשיר במאפיינים אך עמוס ומסורבל</td>
+                <td data-i18n="comp-f4-other-onboard"><span class="check-partial">&#9680;</span> טוב אך דורש הדרכה והטמעה</td>
               </tr>
               <tr>
-                <td class="feature-name">Backend Infrastructure</td>
-                <td class="maintor-col"><span class="check-yes">&#10003;</span> Cloudflare Workers &mdash; serverless, global</td>
-                <td>Monolithic cloud hosting</td>
-                <td>Standard cloud hosting</td>
-                <td>Standard cloud hosting</td>
+                <td class="feature-name" data-i18n="comp-f5-name">תשתית שרתים</td>
+                <td class="maintor-col" data-i18n="comp-f5-val"><span class="check-yes">&#10003;</span> Cloudflare Workers — ללא שרת, גלובלי</td>
+                <td data-i18n="comp-f5-other-mono">אירוח ענן מונוליטי</td>
+                <td data-i18n="comp-f5-other-std">אירוח ענן סטנדרטי</td>
+                <td data-i18n="comp-f5-other-std">אירוח ענן סטנדרטי</td>
               </tr>
               <tr>
-                <td class="feature-name">OEE / Downtime Calculation</td>
-                <td class="maintor-col"><span class="check-yes">&#10003;</span> Automatic, minute-precise</td>
-                <td><span class="check-partial">&#9680;</span> Requires manual input</td>
-                <td><span class="check-partial">&#9680;</span> Limited</td>
-                <td><span class="check-partial">&#9680;</span> Basic reporting</td>
+                <td class="feature-name" data-i18n="comp-f6-name">חישוב זמני השבתה / OEE</td>
+                <td class="maintor-col" data-i18n="comp-f6-val"><span class="check-yes">&#10003;</span> אוטומטי, מדויק לרמת הדקה</td>
+                <td data-i18n="comp-f6-other-manual"><span class="check-partial">&#9680;</span> דורש הזנה ידנית</td>
+                <td data-i18n="comp-f6-other-limit"><span class="check-partial">&#9680;</span> מוגבל</td>
+                <td data-i18n="comp-f6-other-basic"><span class="check-partial">&#9680;</span> דוחות בסיסיים בלבד</td>
               </tr>
               <tr>
-                <td class="feature-name">Compliance Audit Trails</td>
-                <td class="maintor-col"><span class="check-yes">&#10003;</span> Full photo + signature + timestamp</td>
-                <td><span class="check-partial">&#9680;</span> Partial</td>
+                <td class="feature-name" data-i18n="comp-f7-name">היסטוריית פעולות לביקורת תאימות</td>
+                <td class="maintor-col" data-i18n="comp-f7-val"><span class="check-yes">&#10003;</span> תמונה מלאה + חתימה + חותמת זמן</td>
+                <td data-i18n="comp-f7-other-partial"><span class="check-partial">&#9680;</span> חלקי בלבד</td>
                 <td><span class="check-yes">&#10003;</span></td>
                 <td><span class="check-yes">&#10003;</span></td>
               </tr>
@@ -778,24 +791,25 @@
     <section class="cta-section" id="cta" aria-label="Call to action">
       <div class="container">
         <div class="cta-inner animate-on-scroll">
-          <span class="badge badge-dark" style="margin-bottom: 20px;">Early Access</span>
+          <span class="badge badge-dark" style="margin-bottom: 20px;" data-i18n="cta-badge">גישה מוקדמת</span>
           <h2 class="cta-title">
-            Stop losing hours to slow<br/>maintenance response.
+            <span data-i18n="cta-title-1">תפסיקו לבזבז שעות</span><br/>
+            <span data-i18n="cta-title-2">על תגובה איטית לתקלות.</span>
           </h2>
-          <p class="cta-subtitle">
-            Join industrial plants already using Maintor to slash breakdown response time
-            and eliminate contractor licensing headaches.
+          <p class="cta-subtitle" data-i18n="cta-subtitle">
+            הצטרפו למפעלים תעשייתיים שכבר משתמשים במיינטור כדי לקצר את זמני התגובה לתקלות
+            ולפתור את כאבי הראש של רישוי קבלנים חיצוניים.
           </p>
           <div class="cta-actions">
-            <a href="mailto:hello@maintor.systems" class="btn btn-primary btn-lg">
-              Request Early Access
+            <a href="https://app.maintor.systems?utm_source=site" class="btn btn-primary btn-lg" data-i18n="btn-early-access">
+              בקש גישה מוקדמת
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                 <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </a>
-            <a href="features.html" class="btn btn-secondary btn-lg">Explore Features</a>
+            <a href="features.html" class="btn btn-secondary btn-lg" data-i18n="btn-explore-features">חקור מאפיינים</a>
           </div>
-          <p class="cta-note">No credit card required &middot; Setup in under 30 minutes &middot; Cancel anytime</p>
+          <p class="cta-note" data-i18n="cta-note">אין צורך בכרטיס אשראי &middot; הגדרה בפחות מ-30 דקות &middot; ביטול בכל עת</p>
         </div>
       </div>
     </section>
@@ -813,44 +827,44 @@
             <div class="nav-logo-icon" aria-hidden="true">M</div>
             maintor<span class="nav-logo-dot">.</span>systems
           </div>
-          <p class="footer-brand-desc">
-            A modern, cloud-native CMMS built specifically for mid-market and enterprise industrial plants.
-            Faster breakdown response, smarter maintenance workflows, zero contractor licensing friction.
+          <p class="footer-brand-desc" data-i18n="foot-desc">
+            מערכת CMMS מודרנית מבוססת ענן שנבנתה במיוחד עבור מפעלי תעשייה בינוניים וגדולים.
+            תגובה מהירה יותר לתקלות, תהליכי עבודה חכמים ואפס חיכוך ברישוי קבלנים.
           </p>
         </div>
         <div>
-          <div class="footer-col-title">Product</div>
+          <div class="footer-col-title" data-i18n="foot-col-prod">מוצר</div>
           <div class="footer-links">
-            <a href="features.html" class="footer-link">Features</a>
-            <a href="pricing.html" class="footer-link">Pricing</a>
-            <a href="#comparison" class="footer-link">Compare</a>
-            <a href="#" class="footer-link">Roadmap</a>
+            <a href="features.html" class="footer-link" data-i18n="nav-features">מאפיינים</a>
+            <a href="pricing.html" class="footer-link" data-i18n="nav-pricing">מחירון</a>
+            <a href="#comparison" class="footer-link" data-i18n="nav-compare">השוואה</a>
+            <a href="#" class="footer-link" data-i18n="foot-roadmap">תוכנית פיתוח</a>
           </div>
         </div>
         <div>
-          <div class="footer-col-title">Industries</div>
+          <div class="footer-col-title" data-i18n="foot-col-ind">תעשיות</div>
           <div class="footer-links">
-            <a href="industries.html" class="footer-link">Recycling &amp; Waste</a>
-            <a href="industries.html" class="footer-link">Food &amp; Beverage</a>
-            <a href="industries.html" class="footer-link">Pharma Packaging</a>
-            <a href="industries.html" class="footer-link">Contractors</a>
+            <a href="industries.html" class="footer-link" data-i18n="foot-rec-waste">מיחזור ופסולת</a>
+            <a href="industries.html" class="footer-link" data-i18n="foot-food-bev">מזון ומשקאות</a>
+            <a href="industries.html" class="footer-link" data-i18n="foot-pharma">אריזות פארמה</a>
+            <a href="industries.html" class="footer-link" data-i18n="foot-contractors">קבלנים חיצוניים</a>
           </div>
         </div>
         <div>
-          <div class="footer-col-title">Company</div>
+          <div class="footer-col-title" data-i18n="foot-col-comp">חברה</div>
           <div class="footer-links">
-            <a href="#" class="footer-link">About</a>
-            <a href="mailto:hello@maintor.systems" class="footer-link">Contact</a>
-            <a href="#" class="footer-link">Blog</a>
-            <a href="#" class="footer-link">Security</a>
+            <a href="#" class="footer-link" data-i18n="foot-about">אודות</a>
+            <a href="mailto:hello@maintor.systems" class="footer-link" data-i18n="foot-contact">צור קשר</a>
+            <a href="#" class="footer-link" data-i18n="foot-blog">בלוג</a>
+            <a href="#" class="footer-link" data-i18n="foot-security">אבטחה</a>
           </div>
         </div>
       </div>
       <div class="footer-bottom">
-        <div class="footer-copyright">&copy; 2026 Maintor.systems &middot; All rights reserved</div>
+        <div class="footer-copyright" data-i18n="foot-copyright">© 2026 Maintor.systems &middot; כל הזכויות שמורות</div>
         <div class="footer-legal">
-          <a href="#">Privacy Policy</a>
-          <a href="#">Terms of Service</a>
+          <a href="#" data-i18n="foot-privacy">מדיניות פרטיות</a>
+          <a href="#" data-i18n="foot-terms">תנאי שימוש</a>
         </div>
       </div>
     </div>

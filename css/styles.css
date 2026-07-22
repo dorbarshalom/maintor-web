@@ -1396,3 +1396,102 @@ p { line-height: 1.7; }
   .cta-actions .btn { width: 100%; max-width: 320px; justify-content: center; }
   .collab-sites { grid-template-columns: 1fr; }
 }
+
+/* ================================================================
+   LANGUAGE SWITCHER & RTL OVERRIDES
+   ================================================================ */
+.lang-switcher {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 20px;
+  padding: 2px 4px;
+  margin-left: 12px;
+}
+html[dir="rtl"] .lang-switcher {
+  margin-left: 0;
+  margin-right: 12px;
+}
+.lang-switcher-btn {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.5);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 12px;
+  transition: all var(--ease);
+}
+.lang-switcher-btn:hover {
+  color: var(--white);
+}
+.lang-switcher-btn.active {
+  background: var(--white);
+  color: var(--coal);
+}
+
+/* Mobile Language Switcher */
+.mobile-lang-switcher {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* General RTL Overrides */
+html[dir="rtl"] {
+  text-align: right;
+}
+html[dir="rtl"] .nav-cta {
+  margin-left: 0;
+  margin-right: 12px;
+}
+html[dir="rtl"] .btn svg {
+  transform: scaleX(-1);
+}
+html[dir="rtl"] .stat-item {
+  border-right: none;
+  border-left: 1px solid rgba(255, 255, 255, 0.07);
+}
+html[dir="rtl"] .stat-item:last-child {
+  border-left: none;
+}
+@media (max-width: 1024px) {
+  html[dir="rtl"] .stat-item:nth-child(2) {
+    border-left: none;
+  }
+}
+@media (max-width: 768px) {
+  html[dir="rtl"] .stat-item {
+    border-left: none !important;
+  }
+}
+html[dir="rtl"] .solution-card-icon {
+  margin-right: 0;
+  margin-left: 16px;
+}
+html[dir="rtl"] .feature-card-icon {
+  margin-right: 0;
+  margin-left: auto;
+}
+html[dir="rtl"] .timeline-step {
+  margin-right: 0;
+  margin-left: 20px;
+}
+html[dir="rtl"] .industry-card-icon {
+  margin-right: 0;
+  margin-left: 16px;
+}
+html[dir="rtl"] .footer-brand-logo {
+  justify-content: flex-start;
+}
+html[dir="rtl"] .footer-brand-logo .nav-logo-icon {
+  margin-right: 0;
+  margin-left: 10px;
+}
+
