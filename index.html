@@ -1,783 +1,609 @@
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>מיינטור — מערכת CMMS תעשייתית למהירות ושיתוף פעולה</title>
-  <meta name="description" content="מיינטור היא מערכת CMMS מבוססת ענן למפעלי תעשייה. התראות וואטסאפ בזמן אמת, אפליקציית טכנאים לנייד ושיתוף פעולה עם קבלנים — הכל בפלטפורמה אחת." />
-  <meta name="keywords" content="מערכת CMMS, תוכנת תחזוקה מונעת, תחזוקת מפעלים, ניהול קבלנים, התראות וואטסאפ, תחזוקת שבר" />
+  <title>מיינטור — מערכת CMMS תעשייתית למהירות, התראות וואטסאפ ושיתוף פעולה</title>
+  <meta name="description"
+    content="מיינטור היא מערכת CMMS ייעודית למפעלי תעשייה. התראות וואטסאפ בזמן אמת, חיבור קבלני חוץ ללא עלות רישיונות, ואפליקציית טכנאים פשוטה לרצפת הייצור." />
+  <meta name="keywords"
+    content="מערכת CMMS, תוכנת אחזקה למפעלים, ניהול אחזקת שבר, אחזקה מונעת, התראות וואטסאפ, שיתוף קבלנים, OEE, זמני השבתה" />
 
   <!-- Open Graph -->
   <meta property="og:title" content="מיינטור — תחזוקה תעשייתית, יעילה בזמן אמת" />
-  <meta property="og:description" content="מיינטור מעניקה לצוות שלך התראות וואטסאפ מיידיות על תקלות, תזמון תחזוקה מונעת חלק ושיתוף פעולה פשוט עם קבלני משנה חיצוניים." />
+  <meta property="og:description"
+    content="מערכת CMMS מתקדמת למפעלים: התראות וואטסאפ על תקלות שבר, שיתוף קבלנים מחשבון-לחשבון ומעקב זמני השבתה מדויק." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://maintor.systems" />
 
-  <!-- Google Fonts -->
+  <!-- Google Fonts: Google Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap"
+    rel="stylesheet" />
 
-  <link rel="stylesheet" href="css/styles.css" />
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css?v=1.1" />
 
-  <!-- Inline favicon -->
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23FF5722'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' fill='white' font-size='20' font-weight='800' font-family='sans-serif'>M</text></svg>" />
-
-  <!-- Internationalization scripts -->
-  <script src="js/translations.js"></script>
-  <script src="js/i18n.js"></script>
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="128x128" href="icons/favicon-128x128.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="icons/favicon-96x96.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16x16.png" />
+  <link rel="icon" type="image/ico" href="favicon.ico" />
 </head>
+
 <body>
 
   <!-- ================================================================
-    NAVIGATION
+    1. HEADER & STICKY NAVIGATION
   ================================================================ -->
-  <nav class="nav" id="main-nav" aria-label="Main navigation">
-    <div class="nav-inner">
-      <a href="/" class="nav-logo" aria-label="Maintor home">
-        <div class="nav-logo-icon" aria-hidden="true">M</div>
-        maintor<span class="nav-logo-dot">.</span>systems
-      </a>
+  <header class="nav" id="main-nav">
+    <div class="container">
+      <div class="nav-inner">
+        <!-- Logo -->
+        <a href="/" class="nav-brand" aria-label="מיינטור דף הבית">
+          <img src="images/maintor-logo.svg" alt="מיינטור" class="nav-logo-img" height="32" />
+        </a>
 
-      <ul class="nav-links" role="list">
-        <li><a href="features.html" class="nav-link" data-i18n="nav-features">מאפיינים</a></li>
-        <li><a href="industries.html" class="nav-link" data-i18n="nav-industries">תעשיות</a></li>
-        <li><a href="pricing.html" class="nav-link" data-i18n="nav-pricing">מחירון</a></li>
-        <li><a href="#comparison" class="nav-link" data-i18n="nav-compare">השוואה</a></li>
-      </ul>
+        <!-- Navigation Links -->
+        <nav aria-label="תפריט ראשי">
+          <ul class="nav-links">
+            <li><a href="#capabilities" class="nav-link">יכולות המערכת</a></li>
+            <li><a href="#comparison" class="nav-link">השוואה מול מתחרים</a></li>
+            <li><a href="#faq" class="nav-link">שאלות נפוצות</a></li>
+          </ul>
+        </nav>
 
-      <a href="https://app.maintor.systems?utm_source=site" class="btn btn-primary nav-cta btn-sm" data-i18n="nav-cta">בקש גישה מוקדמת</a>
+        <!-- Navigation Actions -->
+        <div class="nav-actions">
+          <a href="#demo" class="btn btn-primary btn-sm">תאמו דמו</a>
+          <a href="https://app.maintor.systems?utm_source=site" class="btn btn-secondary btn-sm" target="_blank"
+            rel="noopener">כניסה למערכת</a>
 
-      <div class="lang-switcher">
-        <button class="lang-switcher-btn" data-lang="he">עב</button>
-        <button class="lang-switcher-btn" data-lang="en">EN</button>
-      </div>
-
-      <button class="nav-hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-
-    <!-- Mobile menu -->
-    <div class="mobile-menu" id="mobile-menu" role="navigation">
-      <a href="features.html" class="nav-link" data-i18n="nav-features">מאפיינים</a>
-      <a href="industries.html" class="nav-link" data-i18n="nav-industries">תעשיות</a>
-      <a href="pricing.html" class="nav-link" data-i18n="nav-pricing">מחירון</a>
-      <a href="#comparison" class="nav-link" data-i18n="nav-compare">השוואה</a>
-      <a href="https://app.maintor.systems?utm_source=site" class="btn btn-primary" data-i18n="nav-cta">בקש גישה מוקדמת</a>
-      <div class="mobile-lang-switcher">
-        <div class="lang-switcher">
-          <button class="lang-switcher-btn" data-lang="he">עב</button>
-          <button class="lang-switcher-btn" data-lang="en">EN</button>
+          <!-- Mobile Hamburger -->
+          <button class="nav-hamburger" id="nav-hamburger" aria-label="פתח תפריט מובייל" aria-expanded="false"
+            aria-controls="mobile-menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
         </div>
       </div>
     </div>
-  </nav>
+
+    <!-- Mobile Drawer Menu -->
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="#capabilities" class="nav-link">יכולות המערכת</a>
+      <a href="#comparison" class="nav-link">השוואה מול מתחרים</a>
+      <a href="#faq" class="nav-link">שאלות נפוצות</a>
+      <a href="https://app.maintor.systems?utm_source=site" class="btn btn-secondary" target="_blank"
+        rel="noopener">כניסה למערכת</a>
+      <a href="#demo" class="btn btn-primary">תאמו דמו והצעת מחיר</a>
+    </div>
+  </header>
 
   <main>
-
     <!-- ================================================================
-      HERO
+      2. HERO SECTION
     ================================================================ -->
-    <section class="hero" aria-label="Hero">
-      <div class="hero-bg-grid" aria-hidden="true"></div>
-      <div class="hero-bg-glow" aria-hidden="true"></div>
-      <div class="hero-bg-glow-2" aria-hidden="true"></div>
-
+    <section class="hero" aria-label="פתיח האתר">
       <div class="container">
         <div class="hero-inner">
+          <div class="hero-badge">
+            <span class="badge badge-primary">⚡️ מערכת CMMS תעשייתית מהדור הבא</span>
+          </div>
 
-          <!-- Content -->
-          <div class="hero-content animate-on-scroll">
-            <div class="hero-badge">
-              <span class="badge badge-orange" data-i18n="hero-badge">⚡️ נבנה עבור תעשייה כבדה</span>
+          <h1 class="hero-title">
+            מערכת ה-CMMS שנבנתה עבור הטכנאים ברצפת הייצור.<br />
+            <span class="hero-title-accent">ניהול אחזקה תעשייתית בזמן אמת - פשוט, מהיר ומחובר ישירות לוואטסאפ.</span>
+          </h1>
+
+          <p class="hero-subtitle">
+            מערכת ה-CMMS הראשונה שנבנתה עבור מפעלי תעשייה: התראות וואטסאפ ישירות לטכנאים בשטח,
+            ניהול מובנה של קבלנים חיצוניים ללא תשלום על רישיונות סרק, ואפס זמן הדרכה.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#demo" class="btn btn-primary btn-lg">
+              תיאום דמו והתאמת תוכנית
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                  stroke-linejoin="round" />
+              </svg>
+            </a>
+          </div>
+
+          <div class="hero-highlights">
+            <div class="hero-highlight-item">
+              <svg class="hero-highlight-icon" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd"
+                  d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                  clip-rule="evenodd" />
+              </svg>
+              <span>התראות וואטסאפ בזמן אמת</span>
+            </div>
+            <div class="hero-highlight-item">
+              <svg class="hero-highlight-icon" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd"
+                  d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                  clip-rule="evenodd" />
+              </svg>
+              <span>שיתוף קבלנים חוצה-ארגונים</span>
+            </div>
+            <div class="hero-highlight-item">
+              <svg class="hero-highlight-icon" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd"
+                  d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                  clip-rule="evenodd" />
+              </svg>
+              <span>מדידת זמני השבתה (Downtime) מדויקת</span>
+            </div>
+            <div class="hero-highlight-item">
+              <svg class="hero-highlight-icon" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd"
+                  d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"
+                  clip-rule="evenodd" />
+              </svg>
+              <span>אפליקציית טכנאי ייעודית לרצפת הייצור</span>
+            </div>
+          </div>
+
+          <!-- Hero Screenshot -->
+          <div class="hero-screenshot-wrapper">
+            <div class="hero-screenshot-frame">
+              <div class="mockup-window-bar">
+                <div class="mockup-dots">
+                  <span class="mockup-dot dot-red"></span>
+                  <span class="mockup-dot dot-yellow"></span>
+                  <span class="mockup-dot dot-green"></span>
+                </div>
+                <span class="mockup-url">app.maintor.systems</span>
+                <span class="badge badge-teal" style="font-size: 11px; padding: 2px 8px;">חיבור מאובטח</span>
+              </div>
+              <div class="hero-screenshot-container">
+                <img src="images/hero-dashboard.png" alt="דשבורד ניהול אחזקה תעשייתית מיינטור"
+                  class="hero-screenshot-img" width="1024" height="606" />
+              </div>
             </div>
 
-            <h1 class="hero-title">
-              <span class="hero-title-line" data-i18n="hero-title-1">תחזוקה תעשייתית,</span>
-              <span class="hero-title-line hero-title-accent" data-i18n="hero-title-2">יעילה בזמן אמת.</span>
-            </h1>
+            <!-- Mobile App Mockup Overlay -->
+            <div class="hero-mobile-mockup" aria-label="אפליקציית טכנאי שטח מיינטור">
+              <div class="mobile-device">
+                <div class="mobile-speaker"></div>
+                <div class="mobile-screen">
+                  <img src="images/hero-mobile-app.png" alt="אפליקציית שטח מיינטור לטכנאים"
+                    class="mobile-screen-img" width="522" height="1024" />
+                </div>
+              </div>
+            </div>
+          </div>
 
-            <p class="hero-description" data-i18n="hero-desc" data-i18n-html="true">
-              חברות פורצ'ן 500 מפסידות <strong>2.8 מיליארד דולר בשנה</strong> בגלל השבתות לא מתוכננות.
-              מיינטור מעניקה לצוות שלך התראות וואטסאפ מיידיות על תקלות, תזמון תחזוקה מונעת חלק
-              ושיתוף פעולה פשוט עם קבלני משנה חיצוניים - הכל מפלטפורמה אחת.
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+      3. INDUSTRIES FOCUS TICKER
+    ================================================================ -->
+    <section class="industries-banner" id="industries" aria-label="תעשיות מובילות">
+      <div class="container">
+        <div class="industries-inner">
+          <div class="industries-label">מותאם בדיוק לאתגרי התעשייה בישראל:</div>
+          <div class="industries-list">
+            <div class="industry-tag"><span class="industry-dot"></span>מפעלי מיחזור ואיכות סביבה</div>
+            <div class="industry-tag"><span class="industry-dot"></span>מזון, משקאות ופארמצבטיקה</div>
+            <div class="industry-tag"><span class="industry-dot"></span>עיבוד שבבי ומתכת כבדה</div>
+            <div class="industry-tag"><span class="industry-dot"></span>פלסטיק ואריזה תעשייתית</div>
+            <div class="industry-tag"><span class="industry-dot"></span>חברות קבלנות וניהול אחזקה</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+      4. CORE CAPABILITIES (UNFAIR ADVANTAGES)
+    ================================================================ -->
+    <section id="capabilities" aria-label="יכולות המערכת">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge badge-primary">היתרונות המנצחים</span>
+          <h2 class="section-title">נבנתה מחדש עבור מהירות, שטח ושיתוף פעולה</h2>
+          <p class="section-subtitle">
+            רוב מערכות ה-CMMS תוכננו לפני עשור עבור משרדי הנהלה. מיינטור נבנתה מאפס עבור רצפת הייצור
+            עם מהירות תגובה קיצונית ואפס חסמי שיתוף פעולה.
+          </p>
+        </div>
+
+        <div class="capabilities-grid">
+
+          <!-- 1. WhatsApp Engine -->
+          <div class="capability-card wa">
+            <div class="capability-icon-wrap">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path
+                  d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z">
+                </path>
+              </svg>
+            </div>
+            <h3 class="capability-title">מנוע התראות וואטסאפ מובנה בזמן אמת</h3>
+            <p class="capability-desc">
+              איש צוות או קבלן לא צריך להשאיר אפליקציה פתוחה או לבדוק מיילים שנבלעים. פתיחת תקלת שבר שולחת התראה מעוצבת
+              וממוקדת לוואטסאפ של הטכנאי הרלוונטי, עם קישור ישיר לעבודה.
             </p>
+            <div class="capability-feature-list">
+              <div class="capability-feature-item"><span class="chk-icon">✓</span> תבניות הודעה מותאמות לתקלות שבר
+                ואחזקה מונעת</div>
+              <div class="capability-feature-item"><span class="chk-icon">✓</span> קישור ישיר לכרטיס התקלה בלחיצה אחת
+              </div>
+              <div class="capability-feature-item"><span class="chk-icon">✓</span> קיצור זמני תגובה מ-45 דקות לדקות
+                בודדות</div>
+            </div>
+          </div>
 
-            <div class="hero-actions">
-              <a href="https://app.maintor.systems?utm_source=site" class="btn btn-primary btn-lg" data-i18n="btn-early-access">
-                בקש גישה מוקדמת
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- 2. Multi-Account Collaboration -->
+          <div class="capability-card collab" id="collaboration">
+            <div class="capability-icon-wrap">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </div>
+            <h3 class="capability-title">שיתוף פעולה חוצה-ארגונים (Account-to-Account)</h3>
+            <p class="capability-desc">
+              מפעלים עובדים עם עשרות ספקים חיצוניים וקבלנים. במקום לרכוש עבורם רישיונות סרק או לתת סיסמאות משותפות, אתם
+              מזמינים את חברת הקבלן לחשבון שלהם והם מקצים את עובדיהם לאתרים הרלוונטיים — בחינם לחלוטין.
+            </p>
+            <div class="capability-feature-list">
+              <div class="capability-feature-item"><span class="chk-icon">✓</span> אפס עלות רישיונות לקבלני שירות וספקי
+                מכונות</div>
+              <div class="capability-feature-item"><span class="chk-icon">✓</span> הפרדת הרשאות מלאה לפי אתרים ונכסים
+                ספציפיים</div>
+              <div class="capability-feature-item"><span class="chk-icon">✓</span> תיעוד מלא ושקוף של כל פעולה ושלב
+                ביצוע</div>
+            </div>
+          </div>
+
+          <!-- 3. Dual-Track Maintenance -->
+          <div class="capability-card">
+            <div class="capability-icon-wrap">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6"></line>
+                <line x1="8" y1="2" x2="8" y2="6"></line>
+                <line x1="3" y1="10" x2="21" y2="10"></line>
+              </svg>
+            </div>
+            <h3 class="capability-title">מסלול כפול: תחזוקת שבר מול אחזקה מונעת</h3>
+            <p class="capability-desc">
+              הפרדה מקצועית המותאמת לחיים האמיתיים במפעל: תחזוקת שבר עם תגובה מהירה ומדידת השבתה בזמן אמת, לצד יומן
+              עבודה מסודר לאחזקה מונעת, בדיקות שגרתיות וצ'קליסטים מחייבים עם צילומי שטח.
+            </p>
+            <div class="capability-feature-list">
+              <div class="capability-feature-item"><span class="chk-icon">✓</span> חובת צילום תמונה בשלבי ביקורת צ'קליסט
+                רגישים</div>
+              <div class="capability-feature-item"><span class="chk-icon">✓</span> תבניות משימות מחזוריות (יומי, שבועי,
+                חודשי, שנתי)</div>
+              <div class="capability-feature-item"><span class="chk-icon">✓</span> קטלוג גורמי שורש לתקלות חוזרות</div>
+            </div>
+          </div>
+
+          <!-- 4. Downtime Tracking & PPTX Reports -->
+          <div class="capability-card">
+            <div class="capability-icon-wrap">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="20" x2="18" y2="10"></line>
+                <line x1="12" y1="20" x2="12" y2="4"></line>
+                <line x1="6" y1="20" x2="6" y2="14"></line>
+              </svg>
+            </div>
+            <h3 class="capability-title">מעקב זמני השבתה וייצוא מצגות להנהלה ב-1 קליק</h3>
+            <p class="capability-desc">
+              מדידה אוטומטית ומדויקת של דקות השבתה מרגע הדיווח ועד החזרה לפעילות, לצד רישום שעות עבודה של מספר טכנאים
+              במקביל. ייצוא דוחות וגרפים במצגת PowerPoint (PPTX) מוכנה להנהלה בלחיצת כפתור אחת.
+            </p>
+            <div class="capability-feature-list">
+              <div class="capability-feature-item"><span class="chk-icon">✓</span> דיוק OEE וחישוב זמני תיקון (MTTR /
+                MTBF)</div>
+              <div class="capability-feature-item"><span class="chk-icon">✓</span> ייצוא אוטומטי של מצגות PPTX
+                לדירקטוריון והנהלה</div>
+              <div class="capability-feature-item"><span class="chk-icon">✓</span> ניהול מלאי חלפים ושיוך ישיר לכרטיסי
+                תיקון</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+      5. DUAL INTERFACE SHOWCASE
+    ================================================================ -->
+    <section class="dual-interface" aria-label="ממשקים ייעודיים">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge badge-teal">אפס פשרות על חוויית המשתמש</span>
+          <h2 class="section-title">שני ממשקים ייעודיים לתפקידים שונים</h2>
+          <p class="section-subtitle">
+            מנהל אחזקה זקוק לטבלאות, עצי נכסים, יומנים ודוחות. טכנאי בשטח זקוק לכפתורים גדולים, עבודה נוחה עם כפפות
+            וצילום מהיר. מיינטור מעניקה לכל אחד בדיוק את מה שהוא צריך.
+          </p>
+        </div>
+
+        <div class="dual-grid">
+          <!-- Desktop Admin -->
+          <div class="dual-card">
+            <div class="dual-header">
+              <h3 class="dual-title">Desktop Command Center</h3>
+              <span class="badge badge-primary">למנהלי אחזקה ותפעול</span>
+            </div>
+            <p class="dual-desc">שליטה מלאה בכל המערכות, המכונות והקבלנים במסך שולחני רחב ועשיר במידע.</p>
+            <div class="dual-points">
+              <div class="dual-point">
+                <svg class="dual-point-icon" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd"
+                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                    clip-rule="evenodd" />
                 </svg>
-              </a>
-              <a href="features.html" class="btn btn-secondary btn-lg" data-i18n="btn-see-how">ראה איך זה עובד</a>
-            </div>
-
-            <div class="hero-social-proof">
-              <div class="hero-proof-item">
-                <div class="hero-proof-dot" aria-hidden="true"></div>
-                <span data-i18n="hero-proof-mobile">אפליקציית טכנאי מותאמת לנייד</span>
+                <span><strong>יומן תזמון משימות (Work Schedule):</strong> פריסה שבועית וחודשית של כל עבודות המנע.</span>
               </div>
-              <div class="hero-divider" aria-hidden="true"></div>
-              <div class="hero-proof-item">
-                <div class="hero-proof-dot" aria-hidden="true"></div>
-                <span data-i18n="hero-proof-whatsapp">התראות וואטסאפ על תקלות</span>
+              <div class="dual-point">
+                <svg class="dual-point-icon" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd"
+                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                    clip-rule="evenodd" />
+                </svg>
+                <span><strong>עץ נכסים היררכי:</strong> אתר ← אזור ← קו ייצור ← מכונה ← מכלול חלפים.</span>
               </div>
-              <div class="hero-divider" aria-hidden="true"></div>
-              <div class="hero-proof-item">
-                <div class="hero-proof-dot" aria-hidden="true"></div>
-                <span data-i18n="hero-proof-collab">שיתוף פעולה חוצה חברות</span>
+              <div class="dual-point">
+                <svg class="dual-point-icon" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd"
+                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                    clip-rule="evenodd" />
+                </svg>
+                <span><strong>תצוגת טבלאות מתקדמת:</strong> סינון מהיר לפי סטטוסים, השבתות פעילות וקבלנים.</span>
+              </div>
+              <div class="dual-point">
+                <svg class="dual-point-icon" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd"
+                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                    clip-rule="evenodd" />
+                </svg>
+                <span><strong>ייצוא דוחות אוטומטי (PPTX & Excel):</strong> מוכן לפגישות סקירת אחזקה בהנהלה.</span>
               </div>
             </div>
           </div>
 
-          <!-- Device Mockups -->
-          <div class="hero-devices animate-on-scroll animate-delay-2" aria-hidden="true">
-
-            <!-- Desktop Admin View -->
-            <div class="device-desktop-wrap">
-              <div class="device-desktop">
-                <div class="device-desktop-bar">
-                  <div class="device-dot device-dot-red"></div>
-                  <div class="device-dot device-dot-yellow"></div>
-                  <div class="device-dot device-dot-green"></div>
-                  <div class="device-desktop-url" data-i18n="mock-desktop-url">app.maintor.systems</div>
-                </div>
-                <div class="device-desktop-screen">
-                  <div class="desktop-sidebar">
-                    <div class="sidebar-icon active">&#128203;</div>
-                    <div class="sidebar-icon">&#9889;</div>
-                    <div class="sidebar-icon">&#128101;</div>
-                    <div class="sidebar-icon">&#128202;</div>
-                    <div class="sidebar-icon">&#9881;</div>
-                  </div>
-                  <div class="desktop-main">
-                    <div class="desktop-stat-row">
-                      <div class="desktop-stat">
-                        <div class="desktop-stat-val blue">12</div>
-                        <div class="desktop-stat-lbl" data-i18n="mock-desktop-planned">מתוכנן להיום</div>
-                      </div>
-                      <div class="desktop-stat">
-                        <div class="desktop-stat-val orange">3</div>
-                        <div class="desktop-stat-lbl" data-i18n="mock-desktop-breakdowns">תקלות פעילות</div>
-                      </div>
-                    </div>
-                    <div class="desktop-table-header">
-                      <div class="desktop-th" data-i18n="mock-desktop-th-asset">נכס / מכונה</div>
-                      <div class="desktop-th" data-i18n="mock-desktop-th-type">סוג</div>
-                      <div class="desktop-th" data-i18n="mock-desktop-th-status">סטטוס</div>
-                    </div>
-                    <div class="desktop-row">
-                      <div class="desktop-cell name">Conveyor Belt A3</div>
-                      <div class="desktop-cell"><span class="status-pill planned" data-i18n="mock-desktop-status-planned">מתוכנן</span></div>
-                      <div class="desktop-cell"><span class="status-pill done" data-i18n="mock-desktop-status-done">בוצע</span></div>
-                    </div>
-                    <div class="desktop-row">
-                      <div class="desktop-cell name">Hydraulic Press #7</div>
-                      <div class="desktop-cell"><span class="status-pill breakdown" data-i18n="mock-desktop-status-breakdown">תקלה</span></div>
-                      <div class="desktop-cell"><span class="status-pill breakdown" data-i18n="mock-desktop-status-active">פעיל</span></div>
-                    </div>
-                    <div class="desktop-row">
-                      <div class="desktop-cell name">Compressor Unit 2</div>
-                      <div class="desktop-cell"><span class="status-pill planned" data-i18n="mock-desktop-status-planned">מתוכנן</span></div>
-                      <div class="desktop-cell"><span class="status-pill planned" data-i18n="mock-desktop-status-progress">בתהליך</span></div>
-                    </div>
-                    <div class="desktop-row">
-                      <div class="desktop-cell name">Shredder Line 1</div>
-                      <div class="desktop-cell"><span class="status-pill breakdown" data-i18n="mock-desktop-status-breakdown">תקלה</span></div>
-                      <div class="desktop-cell"><span class="status-pill breakdown" data-i18n="mock-desktop-status-pending">ממתין</span></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="device-desktop-stand"></div>
-              <div class="device-desktop-base"></div>
+          <!-- Floor Mobile App -->
+          <div class="dual-card">
+            <div class="dual-header">
+              <h3 class="dual-title">Floor Mobile App</h3>
+              <span class="badge badge-teal">לטכנאי שטח ברצפת הייצור</span>
             </div>
-
-            <!-- Mobile Technician View -->
-            <div class="device-phone-wrap">
-              <div class="device-phone">
-                <div class="device-phone-notch"></div>
-                <div class="device-phone-screen">
-                  <div class="phone-header">
-                    <div>
-                      <div class="phone-header-title" data-i18n="mock-phone-tasks">המשימות שלי</div>
-                      <div class="phone-header-sub" data-i18n="mock-phone-active-urgent" data-i18n-html="true">3 פעילות &middot; 1 דחופה</div>
-                    </div>
-                    <div style="width:26px;height:26px;border-radius:50%;background:var(--orange-dim);display:flex;align-items:center;justify-content:center;font-size:11px;">&#128276;</div>
-                  </div>
-                  <div class="phone-alert-banner">
-                    <div class="phone-alert-icon">&#9889;</div>
-                    <div class="phone-alert-text" data-i18n="mock-phone-alert" data-i18n-html="true">תקלה: מכבש הידראולי מס' 7 &mdash; קו 3 מושבת</div>
-                  </div>
-                  <div class="phone-ticket">
-                    <div class="phone-ticket-title" data-i18n="mock-phone-ticket-title" data-i18n-html="true">בדיקה חודשית &mdash; מסוע A3</div>
-                    <div class="phone-ticket-sub" data-i18n="mock-phone-ticket-sub" data-i18n-html="true">מתוכנן &middot; לביצוע היום &middot; אתר B</div>
-                    <div class="phone-checklist-item">
-                      <div class="checklist-box checked"></div>
-                      <span class="checklist-label done" data-i18n="mock-phone-chk-1">בדיקת מתיחת רצועה</span>
-                    </div>
-                    <div class="phone-checklist-item">
-                      <div class="checklist-box checked"></div>
-                      <span class="checklist-label done" data-i18n="mock-phone-chk-2">גירוז גלגלות</span>
-                    </div>
-                    <div class="phone-checklist-item">
-                      <div class="checklist-box"></div>
-                      <span class="checklist-label" data-i18n="mock-phone-chk-3" data-i18n-html="true">העלאת תמונה &mdash; מצמד מנוע</span>
-                    </div>
-                    <div class="phone-checklist-item">
-                      <div class="checklist-box"></div>
-                      <span class="checklist-label" data-i18n="mock-phone-chk-4">חתימה על צ'קליסט</span>
-                    </div>
-                  </div>
-                  <div class="phone-action-btn" data-i18n="mock-phone-submit">השלם ושלח</div>
-                </div>
-                <div class="device-phone-home-bar"></div>
+            <p class="dual-desc">ממשק אולטרה-מהיר הממוקד בביצוע, ללא הסחות דעת ואפס צורך בהדרכות קודמות.</p>
+            <div class="dual-points">
+              <div class="dual-point">
+                <svg class="dual-point-icon" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd"
+                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                    clip-rule="evenodd" />
+                </svg>
+                <span><strong>דיווח שבר ב-3 שניות:</strong> בחירת נכס, צילום תמונה והפצת התראה מיידית.</span>
+              </div>
+              <div class="dual-point">
+                <svg class="dual-point-icon" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd"
+                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                    clip-rule="evenodd" />
+                </svg>
+                <span><strong>צ'קליסטים ברורים:</strong> סימון סעיפים עם חובת צילום הוכחה בשלבים קריטיים.</span>
+              </div>
+              <div class="dual-point">
+                <svg class="dual-point-icon" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd"
+                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                    clip-rule="evenodd" />
+                </svg>
+                <span><strong>טיימר שעות עבודה:</strong> תיעוד זמן עבודה מדויק לכל טכנאי בלחיצה פשוטה.</span>
+              </div>
+              <div class="dual-point">
+                <svg class="dual-point-icon" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd"
+                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                    clip-rule="evenodd" />
+                </svg>
+                <span><strong>תאימות מוחלטת לשטח:</strong> כפתורים גדולים, עבודה חלקה גם עם כפפות ובסביבת אבק.</span>
               </div>
             </div>
-
           </div>
         </div>
       </div>
     </section>
 
     <!-- ================================================================
-      STATS BAND
+      6. ENHANCED COMPARISON TABLE (Maintor vs AnyMaint vs MaintainX)
     ================================================================ -->
-    <section class="stats-band" aria-label="Industry statistics">
+    <section class="comparison-section" id="comparison" aria-label="טבלת השוואה מול מתחרים">
       <div class="container">
-        <div class="stats-band-inner">
-          <div class="stat-item animate-on-scroll">
-            <div class="stat-number" data-i18n="stat-1-val">2.8 מיליארד $</div>
-            <div class="stat-label" data-i18n="stat-1-lbl">אובדן שנתי של חברות פורצ'ן 500 כתוצאה מהשבתות לא מתוכננות</div>
-            <div class="stat-source" data-i18n="stat-1-src">דוח תעשייה MaintainX 2025</div>
-          </div>
-          <div class="stat-item animate-on-scroll animate-delay-1">
-            <div class="stat-number" data-i18n="stat-2-val">81 דקות</div>
-            <div class="stat-label" data-i18n="stat-2-lbl" data-i18n-html="true">זמן תיקון ממוצע &mdash; עלייה מ-49 דקות לפני שנתיים</div>
-            <div class="stat-source" data-i18n="stat-2-src">דוח תעשייה MaintainX 2025</div>
-          </div>
-          <div class="stat-item animate-on-scroll animate-delay-2">
-            <div class="stat-number" data-i18n="stat-3-val">25</div>
-            <div class="stat-label" data-i18n="stat-3-lbl" data-i18n-html="true">תקריות לא מתוכננות למפעל בחודש &mdash; 326 שעות בשנה</div>
-            <div class="stat-source" data-i18n="stat-3-src">דוח תעשייה MaintainX 2025</div>
-          </div>
-          <div class="stat-item animate-on-scroll animate-delay-3">
-            <div class="stat-number" data-i18n="stat-4-val">41%</div>
-            <div class="stat-label" data-i18n="stat-4-lbl" data-i18n-html="true">מהמפעלים עדיין לא משתמשים ב-CMMS &mdash; עובדים עם גיליונות אקסל</div>
-            <div class="stat-source" data-i18n="stat-4-src">דוח תעשייה MaintainX 2025</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-      SOLUTIONS: PLANNED + BREAKDOWN
-    ================================================================ -->
-    <section class="solutions-section" id="solutions" aria-label="Core workflows">
-      <div class="container">
-        <div class="section-header animate-on-scroll">
-          <span class="badge badge-orange" data-i18n="sol-badge">תהליך עבודה כפול</span>
-          <h2 class="section-title" data-i18n="sol-title">פלטפורמה אחת. שני תהליכי עבודה מותאמים אישית.</h2>
-          <p class="section-subtitle" data-i18n="sol-subtitle">
-            תחזוקה מונעת ותגובה לתקלות חירום הן בעיות שונות לחלוטין.
-            מיינטור מטפלת בהן בהתאם — עם תהליכי עבודה ייעודיים לכל אחת.
+        <div class="section-header">
+          <span class="badge badge-primary">השוואה תחרותית ישירה</span>
+          <h2 class="section-title">איך אנחנו מול המובילים בשוק?</h2>
+          <p class="section-subtitle">
+            השוואה שקופה ומקצועית מול המערכות המוכרות. ראו מדוע מפעלי תעשייה בישראל בוחרים במיינטור.
           </p>
         </div>
 
-        <div class="solutions-grid">
-
-          <!-- Planned Maintenance -->
-          <div class="solution-card planned animate-on-scroll">
-            <div class="solution-card-header">
-              <div class="solution-card-icon" aria-hidden="true">&#128197;</div>
-              <h3 class="solution-card-title" data-i18n="sol-planned-title">תחזוקה מונעת (PM)</h3>
-              <p class="solution-card-desc" data-i18n="sol-planned-desc" data-i18n-html="true">
-                תזמנת בדיקות תקופתיות לפני שמתרחשות תקלות. טכנאים עוקבים אחר צ'קליסטים
-                אינטראקטיביים, מעלים אימות תמונות לכל שלב, ומנהלים מעקב אחר שעות העבודה שלהם —
-                הכל מהנייד ברצפת הייצור.
-              </p>
-              <ul class="solution-features">
-                <li class="solution-feature">
-                  <div class="feature-check" aria-hidden="true">&#10003;</div>
-                  <span data-i18n="sol-planned-f1">צ'קליסטים אינטראקטיביים עם העלאת תמונות לכל שלב</span>
-                </li>
-                <li class="solution-feature">
-                  <div class="feature-check" aria-hidden="true">&#10003;</div>
-                  <span data-i18n="sol-planned-f2">לוח שנה מתוזמן עם משימות מחזוריות ושיוך אוטומטי</span>
-                </li>
-                <li class="solution-feature">
-                  <div class="feature-check" aria-hidden="true">&#10003;</div>
-                  <span data-i18n="sol-planned-f3">מעקב אחר שעות עבודה לכל איש צוות וכרטיס עבודה</span>
-                </li>
-                <li class="solution-feature">
-                  <div class="feature-check" aria-hidden="true">&#10003;</div>
-                  <span data-i18n="sol-planned-f4">ייצוא היסטוריית פעולות לביקורת (ISO, בטיחות מזון, פארמה)</span>
-                </li>
-              </ul>
-            </div>
-            <div class="solution-card-visual" aria-hidden="true">
-              <div class="mini-calendar">
-                <div class="calendar-header">
-                  <span class="calendar-month" data-i18n="sol-planned-month">יוני 2026</span>
-                  <span class="calendar-nav">&#8249; &#8250;</span>
-                </div>
-                <div class="calendar-grid">
-                  <div class="calendar-day-name">Mo</div>
-                  <div class="calendar-day-name">Tu</div>
-                  <div class="calendar-day-name">We</div>
-                  <div class="calendar-day-name">Th</div>
-                  <div class="calendar-day-name">Fr</div>
-                  <div class="calendar-day-name">Sa</div>
-                  <div class="calendar-day-name">Su</div>
-                  <div class="calendar-day empty">.</div>
-                  <div class="calendar-day">1</div>
-                  <div class="calendar-day">2</div>
-                  <div class="calendar-day overdue">3</div>
-                  <div class="calendar-day">4</div>
-                  <div class="calendar-day">5</div>
-                  <div class="calendar-day">6</div>
-                  <div class="calendar-day">7</div>
-                  <div class="calendar-day has-task">8</div>
-                  <div class="calendar-day today">9</div>
-                  <div class="calendar-day">10</div>
-                  <div class="calendar-day">11</div>
-                  <div class="calendar-day">12</div>
-                  <div class="calendar-day">13</div>
-                  <div class="calendar-day has-task">14</div>
-                  <div class="calendar-day">15</div>
-                  <div class="calendar-day">16</div>
-                  <div class="calendar-day has-task">17</div>
-                  <div class="calendar-day">18</div>
-                  <div class="calendar-day">19</div>
-                  <div class="calendar-day has-task">20</div>
-                  <div class="calendar-day">21</div>
-                  <div class="calendar-day">22</div>
-                  <div class="calendar-day has-task">23</div>
-                  <div class="calendar-day">24</div>
-                  <div class="calendar-day">25</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Breakdown Response -->
-          <div class="solution-card breakdown animate-on-scroll animate-delay-1">
-            <div class="solution-card-header">
-              <div class="solution-card-icon" aria-hidden="true">&#9889;</div>
-              <h3 class="solution-card-title" data-i18n="sol-breakdown-title">תגובה לתקלות שבר</h3>
-              <p class="solution-card-desc" data-i18n="sol-breakdown-desc" data-i18n-html="true">
-                כאשר מכונה מושבתת, כל דקה היא הפסד כספי. תהליך העבודה של מיינטור במקרי תקלה
-                מתמקד במהירות — התראות וואטסאפ מיידיות למנהלים, קישור חובה לנכס, קטלוג סיבות שורש
-                ומעקב חי אחר זמני השבתה.
-              </p>
-              <ul class="solution-features">
-                <li class="solution-feature">
-                  <div class="feature-check" aria-hidden="true">&#10003;</div>
-                  <span data-i18n="sol-breakdown-f1">התראות וואטסאפ מיידיות למנהלים ולצוות הכונן</span>
-                </li>
-                <li class="solution-feature">
-                  <div class="feature-check" aria-hidden="true">&#10003;</div>
-                  <span data-i18n="sol-breakdown-f2">קישור חובה לנכס וקטלוג סיבות שורש של התקלה</span>
-                </li>
-                <li class="solution-feature">
-                  <div class="feature-check" aria-hidden="true">&#10003;</div>
-                  <span data-i18n="sol-breakdown-f3">חישוב אוטומטי של זמן השבתה לרמת הדקה</span>
-                </li>
-                <li class="solution-feature">
-                  <div class="feature-check" aria-hidden="true">&#10003;</div>
-                  <span data-i18n="sol-breakdown-f4">דוחות זמני השבתה ועלויות עבודה מותאמים לחישוב OEE</span>
-                </li>
-              </ul>
-            </div>
-            <div class="solution-card-visual" aria-hidden="true">
-              <div class="mini-breakdown">
-                <div class="breakdown-header">
-                  <span class="breakdown-severity critical" data-i18n="sol-breakdown-critical">קריטי</span>
-                  <span class="breakdown-title">Hydraulic Press #7</span>
-                </div>
-                <div class="breakdown-meta">
-                  <div class="breakdown-meta-row">
-                    <span class="breakdown-meta-key" data-i18n="sol-breakdown-meta-asset">נכס</span>
-                    <span class="breakdown-meta-val">HP-07 / Line 3</span>
-                  </div>
-                  <div class="breakdown-meta-row">
-                    <span class="breakdown-meta-key" data-i18n="sol-breakdown-meta-root">סיבת שורש</span>
-                    <span class="breakdown-meta-val">Seal failure &mdash; hydraulic leak</span>
-                  </div>
-                  <div class="breakdown-meta-row">
-                    <span class="breakdown-meta-key" data-i18n="sol-breakdown-meta-assigned">משויך אל</span>
-                    <span class="breakdown-meta-val">M. Cohen, R. Levy</span>
-                  </div>
-                  <div class="breakdown-meta-row">
-                    <span class="breakdown-meta-key" data-i18n="sol-breakdown-meta-alert">התראת וואטסאפ</span>
-                    <span class="breakdown-meta-val orange" data-i18n="sol-breakdown-meta-sent">נשלח · לפני 2 דק'</span>
-                  </div>
-                </div>
-                <div class="breakdown-timer">
-                  <div class="breakdown-timer-val" id="breakdown-timer">00:47:23</div>
-                  <div class="breakdown-timer-label" data-i18n="sol-breakdown-live-lbl">זמן השבתת מכונה — מונה חי</div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-      WHATSAPP ALERTS DEMO
-    ================================================================ -->
-    <section class="whatsapp-section" id="whatsapp-demo">
-      <div class="container">
-        <div class="whatsapp-inner">
-
-          <!-- Content -->
-          <div class="whatsapp-content animate-on-scroll">
-            <div class="section-header">
-              <span class="badge badge-dark" style="color: #25D366; border-color: rgba(37,211,102,0.2); background: rgba(37,211,102,0.08);" data-i18n="wa-badge">
-                &#9679; מנוע התראות וואטסאפ
-              </span>
-              <h2 class="section-title" data-i18n="wa-title">דיווח על תקלות קריטיות נמסר בפחות מ-60 שניות.</h2>
-              <p class="section-subtitle" data-i18n="wa-subtitle">
-                אין צורך לפתוח אפליקציה או לבדוק אימייל. כשמכונה מושבתת, האדם הנכון
-                מקבל הודעת וואטסאפ מובנית עם קישור בלחיצה אחת ישירות לכרטיס התקלה.
-              </p>
-            </div>
-
-            <div class="whatsapp-timeline">
-              <div class="timeline-item animate-on-scroll animate-delay-1">
-                <div class="timeline-step orange">1</div>
-                <div>
-                  <div class="timeline-title" data-i18n="wa-step-1-title">הטכנאי פותח כרטיס תקלה</div>
-                  <div class="timeline-desc" data-i18n="wa-step-1-desc">כל חבר צוות פותח את מיינטור בנייד, בוחר את המכונה התקולה ומדווח על התקלה בפחות מ-90 שניות.</div>
-                </div>
-              </div>
-              <div class="timeline-item animate-on-scroll animate-delay-2">
-                <div class="timeline-step blue">2</div>
-                <div>
-                  <div class="timeline-title" data-i18n="wa-step-2-title">מיינטור שולחת הודעת וואטסאפ</div>
-                  <div class="timeline-desc" data-i18n="wa-step-2-desc">מנהלים ואנשי צוות כוננים מקבלים התראה מובנית — נכס, מיקום, רמת דחיפות וקישור מהיר לכרטיס התקלה.</div>
-                </div>
-              </div>
-              <div class="timeline-item animate-on-scroll animate-delay-3">
-                <div class="timeline-step green">3</div>
-                <div>
-                  <div class="timeline-title" data-i18n="wa-step-3-title">התחלת טיפול בפחות מ-5 דקות</div>
-                  <div class="timeline-desc" data-i18n="wa-step-3-desc" data-i18n-html="true">לעומת ממוצע תעשייתי של 81 דקות בהסתמכות על אימייל או הסלמה ידנית. זהו <strong>חיסכון של 94% בזמן התגובה.</strong></div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- WhatsApp Phone Mockup -->
-          <div class="wa-phone animate-on-scroll animate-delay-2" aria-hidden="true">
-            <div class="wa-phone-device">
-              <div class="wa-phone-notch">
-                <div class="wa-phone-camera"></div>
-              </div>
-              <div class="wa-screen">
-                <div class="wa-topbar">
-                  <span class="wa-back">&#8249;</span>
-                  <div class="wa-contact-avatar">M</div>
-                  <div class="wa-contact-info">
-                    <div class="wa-contact-name" data-i18n="wa-mock-contact">התראות מיינטור</div>
-                    <div class="wa-contact-sub" data-i18n="wa-mock-verified">חשבון עסקי · מחובר</div>
-                  </div>
-                </div>
-                <div class="wa-chat">
-                  <div class="wa-msg">
-                    <div class="wa-msg-header" data-i18n="wa-mock-header">⚡️ התראת תקלה קריטית</div>
-                    <div class="wa-msg-body">
-                      <strong data-i18n="wa-mock-body-asset">מכונה:</strong> Hydraulic Press #7<br/>
-                      <strong data-i18n="wa-mock-body-site">אתר:</strong> Plant B &mdash; Line 3<br/>
-                      <strong data-i18n="wa-mock-body-by">דווח ע"י:</strong> M. Cohen<br/>
-                      <strong data-i18n="wa-mock-body-severity">דחיפות:</strong> <span data-i18n="wa-mock-body-severity-val">קריטי</span><br/>
-                      <strong data-i18n="wa-mock-body-time">זמן השבתה:</strong> 14:32
-                    </div>
-                    <div class="wa-msg-link" data-i18n="wa-mock-body-open">
-                      🔗 פתח כרטיס #BD-2247
-                    </div>
-                    <div class="wa-msg-footer">
-                      14:32 <span class="wa-delivered-check">&#10003;&#10003;</span>
-                    </div>
-                  </div>
-                </div>
-                <div class="wa-input-bar">
-                  <div class="wa-input">Reply&hellip;</div>
-                  <div class="wa-send">&#9658;</div>
-                </div>
-              </div>
-              <div class="wa-home-bar"></div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-      MULTI-ACCOUNT COLLABORATION
-    ================================================================ -->
-    <section class="collaboration-section" id="collaboration">
-      <div class="container">
-        <div class="section-header animate-on-scroll">
-          <span class="badge badge-blue" data-i18n="collab-badge">מבדל מרכזי</span>
-          <h2 class="section-title" data-i18n="collab-title">הזמן קבלנים. לא את החשבוניות שלהם.</h2>
-          <p class="section-subtitle" data-i18n="collab-subtitle">
-            88% ממפעלי התעשייה מייצאים עבודות תחזוקה לקבלנים חיצוניים. אך כל מערכת CMMS אחרת מחייבת אתכם
-            בתשלום מלא על רישיון עבור כל קבלן חיצוני. שיטת ההזמנות מחשבון לחשבון של מיינטור משנה את זה לחלוטין —
-            ללא עלות נוספת.
-          </p>
-        </div>
-
-        <div class="collab-diagram animate-on-scroll">
-          <div class="collab-row">
-            <div class="collab-account">
-              <div class="collab-account-label blue" data-i18n="collab-acc-a">חשבון A — מפעל תעשייתי</div>
-              <div class="collab-account-name">Greenfield Recycling Ltd.</div>
-              <div class="collab-account-sub" data-i18n="collab-acc-a-sub" data-i18n-html="true">בעלים של 3 מתקנים &middot; 45 משתמשים פנימיים</div>
-              <div class="collab-users">
-                <span class="collab-user-chip" data-i18n="collab-acc-a-u1">&#128100; בעל המפעל</span>
-                <span class="collab-user-chip" data-i18n="collab-acc-a-u2">&#128100; מנהל אתר</span>
-                <span class="collab-user-chip" data-i18n="collab-acc-a-u3">&#128100; מפקח</span>
-              </div>
-            </div>
-
-            <div class="collab-arrow-center">
-              <div class="arrow-h"></div>
-              <div class="arrow-label" data-i18n="collab-invites">מזמין את</div>
-              <div class="arrow-h"></div>
-            </div>
-
-            <div class="collab-account">
-              <div class="collab-account-label orange" data-i18n="collab-acc-b">חשבון B — ספק חיצוני</div>
-              <div class="collab-account-name">ProMech Engineering</div>
-              <div class="collab-account-sub" data-i18n="collab-acc-b-sub">ספק שירות &middot; חשבון מיינטור משלו</div>
-              <div class="collab-users">
-                <span class="collab-user-chip" data-i18n="collab-acc-b-u1">&#128100; מנהל סוכנות</span>
-                <span class="collab-user-chip" data-i18n="collab-acc-b-u2">&#128100; מהנדס ראשי</span>
-                <span class="collab-user-chip" data-i18n="collab-acc-b-u3">&#128100; טכנאי שטח</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="collab-caption" data-i18n="collab-caption">
-            מהנדסי ProMech מקבלים הרשאות ספציפיות לאתר — ללא צורך ברישיונות נוספים
-          </div>
-
-          <div class="collab-sites">
-            <div class="collab-site">
-              <div class="site-icon">&#127981;</div>
-              <div class="site-name" data-i18n="collab-site-1">מפעל תל אביב</div>
-              <span class="site-access consultant" data-i18n="collab-role-consultant">יועץ</span>
-            </div>
-            <div class="collab-site">
-              <div class="site-icon">&#9851;</div>
-              <div class="site-name" data-i18n="collab-site-2">מיחזור חיפה</div>
-              <span class="site-access tech" data-i18n="collab-role-tech">טכנאי</span>
-            </div>
-            <div class="collab-site">
-              <div class="site-icon">&#128295;</div>
-              <div class="site-name" data-i18n="collab-site-3">אתר נמל אשדוד</div>
-              <span class="site-access consultant" data-i18n="collab-role-consultant">יועץ</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-      FEATURES GRID
-    ================================================================ -->
-    <section class="features-section" id="features">
-      <div class="container">
-        <div class="section-header animate-on-scroll">
-          <span class="badge badge-orange" data-i18n="feats-badge">יכולות הפלטפורמה</span>
-          <h2 class="section-title" data-i18n="feats-title">כל מה שתחזוקה תעשייתית דורשת.</h2>
-          <p class="section-subtitle" data-i18n="feats-subtitle" data-i18n-html="true">
-            נבנה על גבי Cloudflare Workers &mdash; תשתית Serverless מבוזרת גלובלית המספקת זמני
-            תגובה של פחות משנייה, אפילו מרצפת הייצור.
-          </p>
-        </div>
-
-        <div class="features-grid-6">
-          <div class="feature-card animate-on-scroll">
-            <div class="feature-card-icon" style="background: var(--blue-dim);" aria-hidden="true">&#128241;</div>
-            <h3 class="feature-card-title" data-i18n="feat-1-title">אפליקציה ייעודית לטכנאים</h3>
-            <p class="feature-card-desc" data-i18n="feat-1-desc">כפתורים גדולים, עבודה ללא קליטה (אופליין), וממשק כל כך פשוט שאינו מצריך הדרכה כלל. נבנה במיוחד לעבודה בשטח ולא כהתאמה של אתר אינטרנט.</p>
-          </div>
-          <div class="feature-card animate-on-scroll animate-delay-1">
-            <div class="feature-card-icon" style="background: var(--orange-dim);" aria-hidden="true">&#128187;</div>
-            <h3 class="feature-card-title" data-i18n="feat-2-title">מרכז שליטה למנהלים</h3>
-            <p class="feature-card-desc" data-i18n="feat-2-desc">לוח בקרה מקיף למחשב שולחני הכולל יומני משימות, עמודות נתונים מותאמות אישית, טבלאות נכסים מתקדמות וניהול תפקידים מלא (בעלים, מנהל, מנהל אתר).</p>
-          </div>
-          <div class="feature-card animate-on-scroll animate-delay-2">
-            <div class="feature-card-icon" style="background: rgba(37,211,102,0.1);" aria-hidden="true">&#128172;</div>
-            <h3 class="feature-card-title" data-i18n="feat-3-title">מנוע התראות וואטסאפ</h3>
-            <p class="feature-card-desc" data-i18n="feat-3-desc">התראות מבוססות תבנית ישירות לוואטסאפ. אין צורך בהתקנת אפליקציה למקבלי ההודעה. תקלות קריטיות דורשות התייחסות מיידית, לא סריקה של תיבת המייל.</p>
-          </div>
-          <div class="feature-card animate-on-scroll animate-delay-3">
-            <div class="feature-card-icon" style="background: var(--blue-dim);" aria-hidden="true">&#129309;</div>
-            <h3 class="feature-card-title" data-i18n="feat-4-title">הזמנות מחשבון לחשבון</h3>
-            <p class="feature-card-desc" data-i18n="feat-4-desc">הזמינו קבלנים או יועצים חיצוניים ישירות מחשבון המיינטור שלהם לעבודה משותפת באתרים שלכם — עם הרשאות מוגדרות ותשלום אפס על רישיונות נוספים.</p>
-          </div>
-          <div class="feature-card animate-on-scroll animate-delay-1">
-            <div class="feature-card-icon" style="background: rgba(255,193,7,0.1);" aria-hidden="true">&#9201;</div>
-            <h3 class="feature-card-title" data-i18n="feat-5-title">מעקב מדויק אחר עבודה והשבתה</h3>
-            <p class="feature-card-desc" data-i18n="feat-5-desc">תיעוד זמני התחלה וסיום ומשך עבודה לכל איש צוות בכל כרטיס. חישוב אוטומטי ומדויק של זמני השבתת מכונות לצורך הפקת דוחות OEE.</p>
-          </div>
-          <div class="feature-card animate-on-scroll animate-delay-2">
-            <div class="feature-card-icon" style="background: rgba(156,39,176,0.08);" aria-hidden="true">&#128202;</div>
-            <h3 class="feature-card-title" data-i18n="feat-6-title">תיעוד והיסטוריה לביקורת</h3>
-            <p class="feature-card-desc" data-i18n="feat-6-desc">כל פעולת תחזוקה מתועדת עם חותמות זמן, הוכחות בתמונה וחתימת טכנאי — מוכן לייצוא לביקורות תאימות ותקני ISO, בטיחות מזון או פארמה.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-      INDUSTRIES
-    ================================================================ -->
-    <section class="industries-section" id="industries">
-      <div class="container">
-        <div class="section-header animate-on-scroll">
-          <span class="badge badge-orange" data-i18n="ind-badge">תעשיות שאנו משרתים</span>
-          <h2 class="section-title" data-i18n="ind-title">מותאם במיוחד למגזר שלך.</h2>
-          <p class="section-subtitle" data-i18n="ind-subtitle">
-            לתעשיות שונות יש בעיות תחזוקה שונות.
-            מיינטור מתוכננת להתאים בדיוק לצרכים שלך.
-          </p>
-        </div>
-
-        <div class="industries-grid">
-          <a href="industries.html#recycling" class="industry-card recycling animate-on-scroll">
-            <div class="industry-card-header">
-              <div class="industry-card-icon" aria-hidden="true">&#9851;</div>
-              <h3 class="industry-card-title" data-i18n="ind-recycling-title">מיחזור וניהול פסולת</h3>
-              <p class="industry-card-desc" data-i18n="ind-recycling-desc">
-                אבק, רעידות ובלאי בלתי פוסק הם חלק מהשגרה. כששredder או קו מסוע מושבתים, אתם מאבדים
-                תפוקה בכל דקה. התראות השבר המיידיות של מיינטור ומעקב השבתה חי נבנו בדיוק לסביבה שלכם.
-              </p>
-            </div>
-            <div class="industry-card-footer">
-              <span data-i18n="ind-explore-usecase">חקור מקרה בוחן</span>
-              <span>&#8594;</span>
-            </div>
-          </a>
-
-          <a href="industries.html#food" class="industry-card food animate-on-scroll animate-delay-1">
-            <div class="industry-card-header">
-              <div class="industry-card-icon" aria-hidden="true">&#127981;</div>
-              <h3 class="industry-card-title" data-i18n="ind-food-title">מזון ומשקאות / פארמה</h3>
-              <p class="industry-card-desc" data-i18n="ind-food-desc">
-                תחזוקה מונעת מתוזמנת היא חובה רגולטורית, לא רשות.
-                צ'קליסטים עם אימות תמונות, יומני ביקורת היגיינה ודוחות מוכנים לביקורת שומרים על
-                המפעל שלכם מוכן לבדיקה בכל עת.
-              </p>
-            </div>
-            <div class="industry-card-footer">
-              <span data-i18n="ind-explore-usecase">חקור מקרה בוחן</span>
-              <span>&#8594;</span>
-            </div>
-          </a>
-
-          <a href="industries.html#contractors" class="industry-card consultants animate-on-scroll animate-delay-2">
-            <div class="industry-card-header">
-              <div class="industry-card-icon" aria-hidden="true">&#128295;</div>
-              <h3 class="industry-card-title" data-i18n="ind-contractors-title">קבלני תחזוקה ויועצים</h3>
-              <p class="industry-card-desc" data-i18n="ind-contractors-desc">
-                נהלו את פעילות התחזוקה במספר אתרי לקוחות שונים מחשבון מיינטור יחיד.
-                קבלו הזמנה מלקוחות, שייכו את הטכנאים שלכם לכל אתר, והציגו דוחות עבודה שקופים —
-                ללא עלויות רישיון נוספות לכם או ללקוחות.
-              </p>
-            </div>
-            <div class="industry-card-footer">
-              <span data-i18n="ind-explore-usecase">חקור מקרה בוחן</span>
-              <span>&#8594;</span>
-            </div>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================================================================
-      COMPARISON TABLE
-    ================================================================ -->
-    <section class="comparison-section" id="comparison">
-      <div class="container">
-        <div class="section-header dark-section animate-on-scroll" style="margin-bottom: 48px;">
-          <span class="badge badge-dark" data-i18n="comp-badge">איך אנחנו בהשוואה</span>
-          <h2 class="section-title" data-i18n="comp-title">נבנה אחרת. מסיבות טובות.</h2>
-          <p class="section-subtitle" data-i18n="comp-subtitle">
-            רוב מערכות ה-CMMS נבנות עבור מנהלי מערכות מידע, לא עבור רצפת הייצור.
-            מיינטור נבנתה עבור צוותי תפעול תעשייתיים שצריכים מהירות, חוויית משתמש מותאמת לנייד,
-            ותשתית שיתוף פעולה אמיתית.
-          </p>
-        </div>
-
-        <div class="comparison-table-wrap animate-on-scroll">
-          <table class="comparison-table">
+        <div class="comparison-table-wrap">
+          <table class="comp-table">
             <thead>
               <tr>
-                <th style="min-width: 180px;" data-i18n="comp-th-feat">מאפיין</th>
-                <th class="maintor-col">Maintor.systems</th>
-                <th>AnyMaint</th>
-                <th>Limble CMMS</th>
-                <th>MaintainX</th>
+                <th class="col-feature">מאפיין / יכולת מפתח</th>
+                <th class="col-maintor">
+                  <strong>Maintor.systems</strong> ⭐️
+                  <div style="font-size: 11px; font-weight: normal; color: var(--primary); margin-top: 4px;">בחירת
+                    המפעלים התעשייתיים</div>
+                </th>
+                <th class="col-comp">AnyMaint</th>
+                <th class="col-comp">MaintainX</th>
               </tr>
             </thead>
             <tbody>
               <tr>
-                <td class="feature-name" data-i18n="comp-f1-name">התראות וואטסאפ על תקלות</td>
-                <td class="maintor-col" data-i18n="comp-f1-val"><span class="check-yes">&#10003;</span> תבניות מובנות הניתנות להגדרה</td>
-                <td data-i18n="comp-f1-other"><span class="check-no">&#10007;</span> אימייל / SMS בלבד</td>
-                <td data-i18n="comp-f1-other"><span class="check-no">&#10007;</span> אימייל / SMS בלבד</td>
-                <td data-i18n="comp-f1-other-app"><span class="check-no">&#10007;</span> התראות באפליקציה בלבד</td>
+                <td class="comp-feature-name">התראות תקלות בזמן אמת</td>
+                <td class="col-maintor">
+                  <span class="val-yes">✓ וואטסאפ מובנה (WhatsApp API)</span>
+                  <div style="font-size: 12px; color: var(--coal-muted); margin-top: 4px;">התראות מיידיות ישירות לטלפון
+                    הטכנאי ללא תלות באפליקציה פתוחה</div>
+                </td>
+                <td>
+                  <span class="val-no">✗ אימייל ו-SMS בלבד</span>
+                  <div style="font-size: 12px; color: var(--coal-subtle); margin-top: 4px;">זמני פתיחה איטיים והודעות
+                    שנבלעות</div>
+                </td>
+                <td>
+                  <span class="val-no">✗ התראות באפליקציה בלבד</span>
+                  <div style="font-size: 12px; color: var(--coal-subtle); margin-top: 4px;">מחייב את כל הטכנאים והקבלנים
+                    להתקין ולהישאר מחוברים</div>
+                </td>
               </tr>
+
               <tr>
-                <td class="feature-name" data-i18n="comp-f2-name">שיתוף פעולה חוצה חברות</td>
-                <td class="maintor-col" data-i18n="comp-f2-val"><span class="check-yes">&#10003;</span> הזמנות מובנות מחשבון לחשבון</td>
-                <td data-i18n="comp-f2-other-guest"><span class="check-partial">&#9680;</span> פורטלי אורחים בלבד</td>
-                <td data-i18n="comp-f2-other-vendor"><span class="check-partial">&#9680;</span> פורטל ספקים בסיסי</td>
-                <td data-i18n="comp-f2-other-limit"><span class="check-partial">&#9680;</span> פעולות קבלן מוגבלות</td>
+                <td class="comp-feature-name">שיתוף קבלנים וספקי שירות</td>
+                <td class="col-maintor">
+                  <span class="val-yes">✓ חיבור חשבון-לחשבון מובנה</span>
+                  <div style="font-size: 12px; color: var(--coal-muted); margin-top: 4px;">הזמנת חברות קבלן לאתרים
+                    מוגדרים ללא עלות רישיון נוספת</div>
+                </td>
+                <td>
+                  <span class="val-partial">◐ מוגבל לפורטלי אורחים</span>
+                  <div style="font-size: 12px; color: var(--coal-subtle); margin-top: 4px;">שיוך מוגבל או דרישה לחשבונות
+                    באותו דומיין</div>
+                </td>
+                <td>
+                  <span class="val-no">✗ תשלום מלא לכל רישיון</span>
+                  <div style="font-size: 12px; color: var(--coal-subtle); margin-top: 4px;">דרישה לרכישת מושבי משתמש
+                    יקרים עבור כל קבלן שטח</div>
+                </td>
               </tr>
+
               <tr>
-                <td class="feature-name" data-i18n="comp-f3-name">רישוי קבלנים חיצוניים</td>
-                <td class="maintor-col" data-i18n="comp-f3-val"><span class="check-yes">&#10003;</span> חינם דרך הזמנה מחשבון לחשבון</td>
-                <td data-i18n="comp-f3-other"><span class="check-no">&#10007;</span> נדרש תשלום מלא על רישיון משתמש</td>
-                <td data-i18n="comp-f3-other"><span class="check-no">&#10007;</span> נדרש תשלום מלא על רישיון משתמש</td>
-                <td data-i18n="comp-f3-other"><span class="check-no">&#10007;</span> נדרש תשלום מלא על רישיון משתמש</td>
+                <td class="comp-feature-name">מודל תמחור ורישוי</td>
+                <td class="col-maintor">
+                  <span class="val-yes">✓ מותאם למפעל (Sales-Led)</span>
+                  <div style="font-size: 12px; color: var(--coal-muted); margin-top: 4px;">תמחור הוגן ומותאם לקווי ייצור
+                    ללא קנסות על ריבוי משתמשי שטח</div>
+                </td>
+                <td>
+                  <span class="val-partial">◐ מודל רישוי קשיח</span>
+                  <div style="font-size: 12px; color: var(--coal-subtle); margin-top: 4px;">תמחור המבוסס על חבילות
+                    משתמשים</div>
+                </td>
+                <td>
+                  <span class="val-no">✗ תמחור לפי מושב (Seat-based)</span>
+                  <div style="font-size: 12px; color: var(--coal-subtle); margin-top: 4px;">מתייקר דרסטית ככל שמוסיפים
+                    טכנאי שטח, מנהלים וקבלנים</div>
+                </td>
               </tr>
+
               <tr>
-                <td class="feature-name" data-i18n="comp-f4-name">חוויית משתמש טכנאי בנייד</td>
-                <td class="maintor-col" data-i18n="comp-f4-val"><span class="check-yes">&#10003;</span> ייעודית למטרה, ללא צורך בהדרכה</td>
-                <td data-i18n="comp-f4-other-web"><span class="check-partial">&#9680;</span> אתר רספונסיבי בלבד</td>
-                <td data-i18n="comp-f4-other-cluttered"><span class="check-partial">&#9680;</span> עשיר במאפיינים אך עמוס ומסורבל</td>
-                <td data-i18n="comp-f4-other-onboard"><span class="check-partial">&#9680;</span> טוב אך דורש הדרכה והטמעה</td>
+                <td class="comp-feature-name">התאמה מלאה לעברית ולרצפת הייצור בישראל</td>
+                <td class="col-maintor">
+                  <span class="val-yes">✓ RTL ועברית טבעית כשפת מקור</span>
+                  <div style="font-size: 12px; color: var(--coal-muted); margin-top: 4px;">פיתוח ותמיכה ייעודיים לתעשייה
+                    המקומית ולתנאי השטח</div>
+                </td>
+                <td>
+                  <span class="val-yes">✓ מערכת מקומית בעברית</span>
+                  <div style="font-size: 12px; color: var(--coal-subtle); margin-top: 4px;">תמיכה בעברית ברמה טובה</div>
+                </td>
+                <td>
+                  <span class="val-no">✗ אנגלית כשפת מקור</span>
+                  <div style="font-size: 12px; color: var(--coal-subtle); margin-top: 4px;">תרגום חלקי ומסורבל, ממשק RTL
+                    בעייתי ברצפת הייצור</div>
+                </td>
               </tr>
+
               <tr>
-                <td class="feature-name" data-i18n="comp-f5-name">תשתית שרתים</td>
-                <td class="maintor-col" data-i18n="comp-f5-val"><span class="check-yes">&#10003;</span> Cloudflare Workers — ללא שרת, גלובלי</td>
-                <td data-i18n="comp-f5-other-mono">אירוח ענן מונוליטי</td>
-                <td data-i18n="comp-f5-other-std">אירוח ענן סטנדרטי</td>
-                <td data-i18n="comp-f5-other-std">אירוח ענן סטנדרטי</td>
+                <td class="comp-feature-name">ממשק טכנאי שטח</td>
+                <td class="col-maintor">
+                  <span class="val-yes">✓ אפליקציה ייעודית ממוקדת ביצוע</span>
+                  <div style="font-size: 12px; color: var(--coal-muted); margin-top: 4px;">אפס צורך בהדרכות, כפתורי ענק,
+                    העלאת צילומים מהירה</div>
+                </td>
+                <td>
+                  <span class="val-partial">◐ אתר רספונסיבי סטנדרטי</span>
+                  <div style="font-size: 12px; color: var(--coal-subtle); margin-top: 4px;">עומס מידע וקושי בתפעול בתנאי
+                    שטח תעשייתיים</div>
+                </td>
+                <td>
+                  <span class="val-partial">◐ עמוסה ומחייבת הטמעה</span>
+                  <div style="font-size: 12px; color: var(--coal-subtle); margin-top: 4px;">תכונות רבות אך עקומת למידה
+                    גבוהה לטכנאים</div>
+                </td>
               </tr>
+
               <tr>
-                <td class="feature-name" data-i18n="comp-f6-name">חישוב זמני השבתה / OEE</td>
-                <td class="maintor-col" data-i18n="comp-f6-val"><span class="check-yes">&#10003;</span> אוטומטי, מדויק לרמת הדקה</td>
-                <td data-i18n="comp-f6-other-manual"><span class="check-partial">&#9680;</span> דורש הזנה ידנית</td>
-                <td data-i18n="comp-f6-other-limit"><span class="check-partial">&#9680;</span> מוגבל</td>
-                <td data-i18n="comp-f6-other-basic"><span class="check-partial">&#9680;</span> דוחות בסיסיים בלבד</td>
+                <td class="comp-feature-name">מעקב זמני השבתה (Downtime & OEE)</td>
+                <td class="col-maintor">
+                  <span class="val-yes">✓ אוטומטי ומדויק ברמת הדקה</span>
+                  <div style="font-size: 12px; color: var(--coal-muted); margin-top: 4px;">מדידה מרגע התקלה ועד פתיחת
+                    הקו + שעות עבודה מרובות טכנאים</div>
+                </td>
+                <td>
+                  <span class="val-partial">◐ דורש הזנה ידנית</span>
+                  <div style="font-size: 12px; color: var(--coal-subtle); margin-top: 4px;">מעקב מוגבל או תלוי בסגירה
+                    מאוחרת</div>
+                </td>
+                <td>
+                  <span class="val-partial">◐ דוחות בסיסיים</span>
+                  <div style="font-size: 12px; color: var(--coal-subtle); margin-top: 4px;">חישוב שעות השבתה מורכב
+                    להגדרה</div>
+                </td>
               </tr>
+
               <tr>
-                <td class="feature-name" data-i18n="comp-f7-name">היסטוריית פעולות לביקורת תאימות</td>
-                <td class="maintor-col" data-i18n="comp-f7-val"><span class="check-yes">&#10003;</span> תמונה מלאה + חתימה + חותמת זמן</td>
-                <td data-i18n="comp-f7-other-partial"><span class="check-partial">&#9680;</span> חלקי בלבד</td>
-                <td><span class="check-yes">&#10003;</span></td>
-                <td><span class="check-yes">&#10003;</span></td>
+                <td class="comp-feature-name">דוחות הנהלה וישיבות אחזקה</td>
+                <td class="col-maintor">
+                  <span class="val-yes">✓ ייצוא אוטומטי למצגת PowerPoint (PPTX)</span>
+                  <div style="font-size: 12px; color: var(--coal-muted); margin-top: 4px;">שקפים מעוצבים עם גרפים
+                    ואינדיקטורים להנהלה ב-1 קליק</div>
+                </td>
+                <td>
+                  <span class="val-no">✗ קובצי PDF / Excel בלבד</span>
+                  <div style="font-size: 12px; color: var(--coal-subtle); margin-top: 4px;">דורש עבודת הכנה ידנית לקראת
+                    ישיבות</div>
+                </td>
+                <td>
+                  <span class="val-no">✗ דוחות PDF ו-CSV מובנים</span>
+                  <div style="font-size: 12px; color: var(--coal-subtle); margin-top: 4px;">ללא ייצוא מצגות מנהלים
+                    אוטומטי</div>
+                </td>
+              </tr>
+
+              <tr>
+                <td class="comp-feature-name">זמן עלייה לאוויר והטמעה במפעל</td>
+                <td class="col-maintor">
+                  <span class="val-yes">✓ ימים ספורים (ייבוא Excel מהיר)</span>
+                  <div style="font-size: 12px; color: var(--coal-muted); margin-top: 4px;">טעינת רשימות מכונות וחלפים
+                    והתחלת עבודה מיידית</div>
+                </td>
+                <td>
+                  <span class="val-partial">◐ שבועות בודדים</span>
+                  <div style="font-size: 12px; color: var(--coal-subtle); margin-top: 4px;">תהליך הטמעה בינוני</div>
+                </td>
+                <td>
+                  <span class="val-no">✗ מספר חודשים</span>
+                  <div style="font-size: 12px; color: var(--coal-subtle); margin-top: 4px;">תהליך Onboarding ממושך
+                    וארגוני</div>
+                </td>
               </tr>
             </tbody>
           </table>
@@ -786,90 +612,276 @@
     </section>
 
     <!-- ================================================================
-      CTA SECTION
+      7. SALES-LED DEMO BOOKING & LEAD CAPTURE
     ================================================================ -->
-    <section class="cta-section" id="cta" aria-label="Call to action">
+    <section class="demo-section" id="demo" aria-label="תיאום דמו והצעת מחיר">
       <div class="container">
-        <div class="cta-inner animate-on-scroll">
-          <span class="badge badge-dark" style="margin-bottom: 20px;" data-i18n="cta-badge">גישה מוקדמת</span>
-          <h2 class="cta-title">
-            <span data-i18n="cta-title-1">תפסיקו לבזבז שעות</span><br/>
-            <span data-i18n="cta-title-2">על תגובה איטית לתקלות.</span>
-          </h2>
-          <p class="cta-subtitle" data-i18n="cta-subtitle">
-            הצטרפו למפעלים תעשייתיים שכבר משתמשים במיינטור כדי לקצר את זמני התגובה לתקלות
-            ולפתור את כאבי הראש של רישוי קבלנים חיצוניים.
-          </p>
-          <div class="cta-actions">
-            <a href="https://app.maintor.systems?utm_source=site" class="btn btn-primary btn-lg" data-i18n="btn-early-access">
-              בקש גישה מוקדמת
-              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </a>
-            <a href="features.html" class="btn btn-secondary btn-lg" data-i18n="btn-explore-features">חקור מאפיינים</a>
+        <div class="demo-card">
+          <!-- Left Info in RTL (Information column) -->
+          <div class="demo-info">
+            <span class="badge badge-primary" style="margin-bottom: 16px;">התחילו היום</span>
+            <h2 class="demo-info-title">רוצים לראות איך מיינטור חוסכת שעות השבתה במפעל שלכם?</h2>
+            <p class="demo-info-desc">
+              קבלו סיור חי במערכת והצעת מחיר מותאמת אישית לגודל המפעל, מספר קווי הייצור וכמות הצוות — ללא כל התחייבות.
+            </p>
+
+            <div class="demo-benefits">
+              <div class="demo-benefit-item">
+                <div class="demo-benefit-icon">✓</div>
+                <div class="demo-benefit-text">
+                  <h4>הדגמה חיה מותאמת לענף שלכם</h4>
+                  <p>נראה לכם כיצד המערכת מטפלת בתקלות ספציפיות בענף התעשייה שלכם.</p>
+                </div>
+              </div>
+
+              <div class="demo-benefit-item">
+                <div class="demo-benefit-icon">✓</div>
+                <div class="demo-benefit-text">
+                  <h4>חיבור קבלני חוץ ללא הגבלה</h4>
+                  <p>הסבר כיצד שיתוף חשבונות חוסך לכם עשרות אלפי שקלים בשנה על רישיונות.</p>
+                </div>
+              </div>
+
+              <div class="demo-benefit-item">
+                <div class="demo-benefit-icon">✓</div>
+                <div class="demo-benefit-text">
+                  <h4>הצעת מחיר פשוטה והוגנת</h4>
+                  <p>תמחור מותאם למפעל ללא אותיות קטנות וללא נעילת משתמשים.</p>
+                </div>
+              </div>
+            </div>
           </div>
-          <p class="cta-note" data-i18n="cta-note">אין צורך בכרטיס אשראי &middot; הגדרה בפחות מ-30 דקות &middot; ביטול בכל עת</p>
+
+          <!-- Right Form in RTL (Form column) -->
+          <div class="demo-form-wrap">
+            <form class="demo-form" id="demo-form">
+              <h3 class="form-title">תיאום שיחת הדגמה והצעת מחיר</h3>
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label class="form-label" for="full-name">שם מלא *</label>
+                  <input type="text" id="full-name" class="form-input" placeholder="ישראל ישראלי" required />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="company-name">שם המפעל / הארגון *</label>
+                  <input type="text" id="company-name" class="form-input" placeholder="מפעלי תעשייה בע״מ" required />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="phone">מספר טלפון *</label>
+                  <input type="tel" id="phone" class="form-input" placeholder="050-1234567" dir="ltr"
+                    style="text-align: right;" required />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="email">דוא״ל עבודה *</label>
+                  <input type="email" id="email" class="form-input" placeholder="name@company.co.il" dir="ltr"
+                    style="text-align: right;" required />
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="industry">תחום התעשייה</label>
+                  <select id="industry" class="form-select">
+                    <option value="" disabled selected>בחר תחום פעילות...</option>
+                    <option value="recycling">מיחזור ואיכות סביבה</option>
+                    <option value="food">מזון, משקאות ופארמה</option>
+                    <option value="metal">עיבוד שבבי ומתכת כבדה</option>
+                    <option value="plastics">פלסטיק, כימיה ואריזה</option>
+                    <option value="contractor">חברת ניהול אחזקה וקבלנות</option>
+                    <option value="other">תעשייה אחרת</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="team-size">כמות טכנאים / אנשי אחזקה</label>
+                  <select id="team-size" class="form-select">
+                    <option value="1-5">1 עד 5 טכנאים</option>
+                    <option value="6-15" selected>6 עד 15 טכנאים</option>
+                    <option value="16-50">16 עד 50 טכנאים</option>
+                    <option value="50+">מעל 50 טכנאים / רב-מפעלי</option>
+                  </select>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-lg form-submit-btn" id="demo-submit-btn">
+                <span>תיאום הדגמה וקבלת הצעה</span>
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M10 12L6 8L10 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+              </button>
+
+              <div class="form-disclaimer">
+                🔒 המידע שלכם מאובטח לחלוטין. לא נשלח ספאם ולא נעביר פרטים לצד שלישי.
+              </div>
+
+              <div class="form-success-banner" id="form-success-banner">
+                ✓ הפרטים התקבלו בהצלחה! צוות מיינטור יצור איתך קשר בהקדם לתיאום הדמו.
+              </div>
+            </form>
+          </div>
         </div>
       </div>
     </section>
 
-  </main>
+    <!-- ================================================================
+      8. FAQ SECTION
+    ================================================================ -->
+    <section id="faq" aria-label="שאלות נפוצות">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge badge-primary">תשובות לכל שאלה</span>
+          <h2 class="section-title">שאלות נפוצות</h2>
+          <p class="section-subtitle">כל מה שחשוב לדעת לפני שמתחילים לעבוד עם מיינטור</p>
+        </div>
 
-  <!-- ================================================================
-    FOOTER
-  ================================================================ -->
-  <footer class="footer" aria-label="Site footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <div class="footer-brand-logo">
-            <div class="nav-logo-icon" aria-hidden="true">M</div>
-            maintor<span class="nav-logo-dot">.</span>systems
+        <div class="faq-list">
+          <!-- Q1 -->
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              <span>האם קבלני שירות חיצוניים צריכים רישיון בתשלום במיינטור?</span>
+              <svg class="faq-arrow" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                  clip-rule="evenodd" />
+              </svg>
+            </button>
+            <div class="faq-answer">
+              לא! זהו אחד היתרונות הבולטים ביותר של מיינטור. המערכת תומכת בשיתוף פעולה מחשבון-לחשבון. המפעל שלכם מזמין
+              את חברת הקבלן החיצונית לאתרים או מכונות ספציפיים, ומנהל הקבלן מקצה את עובדיו — ללא שום עלות רישיונות נוספת
+              מצידכם.
+            </div>
           </div>
-          <p class="footer-brand-desc" data-i18n="foot-desc">
-            מערכת CMMS מודרנית מבוססת ענן שנבנתה במיוחד עבור מפעלי תעשייה בינוניים וגדולים.
-            תגובה מהירה יותר לתקלות, תהליכי עבודה חכמים ואפס חיכוך ברישוי קבלנים.
-          </p>
-        </div>
-        <div>
-          <div class="footer-col-title" data-i18n="foot-col-prod">מוצר</div>
-          <div class="footer-links">
-            <a href="features.html" class="footer-link" data-i18n="nav-features">מאפיינים</a>
-            <a href="pricing.html" class="footer-link" data-i18n="nav-pricing">מחירון</a>
-            <a href="#comparison" class="footer-link" data-i18n="nav-compare">השוואה</a>
-            <a href="#" class="footer-link" data-i18n="foot-roadmap">תוכנית פיתוח</a>
+
+          <!-- Q2 -->
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              <span>איך עובדות התראות הוואטסאפ? האם הטכנאים צריכים להתקין משהו מראש?</span>
+              <svg class="faq-arrow" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                  clip-rule="evenodd" />
+              </svg>
+            </button>
+            <div class="faq-answer">
+              התראות הוואטסאפ נשלחות אוטומטית דרך ה-API הרשמי של וואטסאפ ישירות למספר הנייד של איש הצוות או הקבלן.
+              ההודעה כוללת את פרטי התקלה המדויקים וקישור ישיר לפתיחת כרטיס הטיפול בלחיצה אחת. הטכנאים לא צריכים להשאיר
+              אפליקציה פתוחה ברקע.
+            </div>
           </div>
-        </div>
-        <div>
-          <div class="footer-col-title" data-i18n="foot-col-ind">תעשיות</div>
-          <div class="footer-links">
-            <a href="industries.html" class="footer-link" data-i18n="foot-rec-waste">מיחזור ופסולת</a>
-            <a href="industries.html" class="footer-link" data-i18n="foot-food-bev">מזון ומשקאות</a>
-            <a href="industries.html" class="footer-link" data-i18n="foot-pharma">אריזות פארמה</a>
-            <a href="industries.html" class="footer-link" data-i18n="foot-contractors">קבלנים חיצוניים</a>
+
+          <!-- Q3 -->
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              <span>האם המערכת עומדת בדרישות תקינה וביקורות איכות (ISO / HACCP / GMP)?</span>
+              <svg class="faq-arrow" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                  clip-rule="evenodd" />
+              </svg>
+            </button>
+            <div class="faq-answer">
+              בהחלט. כל פעולת אחזקה מתועדת עם חותמת זמן מדויקת (Audit Trail), זיהוי מלא של המבצע, צ'קליסט מאומת וחובת
+              צילומי הוכחה בשלבים קריטיים. הדוחות מופקים באופן מושלם להצגה למבקרי איכות ורגולציה.
+            </div>
           </div>
-        </div>
-        <div>
-          <div class="footer-col-title" data-i18n="foot-col-comp">חברה</div>
-          <div class="footer-links">
-            <a href="#" class="footer-link" data-i18n="foot-about">אודות</a>
-            <a href="mailto:hello@maintor.systems" class="footer-link" data-i18n="foot-contact">צור קשר</a>
-            <a href="#" class="footer-link" data-i18n="foot-blog">בלוג</a>
-            <a href="#" class="footer-link" data-i18n="foot-security">אבטחה</a>
+
+          <!-- Q4 -->
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              <span>כמה זמן לוקח להטמיע את המערכת במפעל קיים?</span>
+              <svg class="faq-arrow" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                  clip-rule="evenodd" />
+              </svg>
+            </button>
+            <div class="faq-answer">
+              ימים ספורים בלבד. אנו מספקים כלי ייבוא מהירים לקובצי Excel עבור רשימת הנכסים, המכונות והחלפים הקיימים
+              שלכם. ממשק הטכנאי הפשוט אינו דורש ימי הדרכה ממושכים — פשוט מתחילים לעבוד.
+            </div>
+          </div>
+
+          <!-- Q5 -->
+          <div class="faq-item">
+            <button class="faq-question" type="button" aria-expanded="false">
+              <span>איך נקבע המחיר וכיצד מקבלים הצעת מחיר?</span>
+              <svg class="faq-arrow" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd"
+                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                  clip-rule="evenodd" />
+              </svg>
+            </button>
+            <div class="faq-answer">
+              אנחנו עובדים במודל Sales-Led המותאם למבנה המפעל, מספר האתרים וקווי הייצור הפעילים. אצלנו לא תשלמו "קנס" על
+              כל טכנאי שטח או קבלן נוסף. מלאו את הטופס למעלה ונחזור אליכם עם הדגמה מותאמת והצעת מחיר מסודרת.
+            </div>
           </div>
         </div>
       </div>
-      <div class="footer-bottom">
-        <div class="footer-copyright" data-i18n="foot-copyright">© 2026 Maintor.systems &middot; כל הזכויות שמורות</div>
-        <div class="footer-legal">
-          <a href="#" data-i18n="foot-privacy">מדיניות פרטיות</a>
-          <a href="#" data-i18n="foot-terms">תנאי שימוש</a>
+    </section>
+  </main>
+
+  <!-- ================================================================
+    9. BRAND FOOTER
+  ================================================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <!-- Brand Summary -->
+        <div class="footer-brand">
+          <a href="/" class="nav-brand" aria-label="מיינטור דף הבית">
+            <img src="images/maintor-logo-white.svg" alt="מיינטור" class="nav-logo-img" height="30" />
+          </a>
+          <p>
+            מערכת CMMS תעשייתית למהירות, שליטה בזמני השבתה ושיתוף פעולה חוצה-ארגונים עם קבלנים וספקי שירות.
+          </p>
         </div>
+
+        <!-- Links Column 1 -->
+        <div>
+          <h4 class="footer-title">ניווט מהיר</h4>
+          <div class="footer-links">
+            <a href="#capabilities" class="footer-link">יכולות המערכת</a>
+            <a href="#comparison" class="footer-link">השוואה מול מתחרים</a>
+            <a href="#industries" class="footer-link">תעשיות נתמכות</a>
+            <a href="#faq" class="footer-link">שאלות נפוצות</a>
+          </div>
+        </div>
+
+        <!-- Links Column 2 -->
+        <div>
+          <h4 class="footer-title">פעולות</h4>
+          <div class="footer-links">
+            <a href="#demo" class="footer-link">תאמו דמו</a>
+            <a href="https://app.maintor.systems?utm_source=site" class="footer-link" target="_blank"
+              rel="noopener">כניסה למערכת</a>
+            <a href="#capabilities" class="footer-link">התראות וואטסאפ</a>
+            <a href="#demo" class="footer-link">קבלת הצעת מחיר</a>
+          </div>
+        </div>
+
+        <!-- Links Column 3 -->
+        <div>
+          <h4 class="footer-title">תאימות ואבטחה</h4>
+          <div class="footer-links">
+            <span class="footer-link">תאימות מלאה ל-ISO / HACCP</span>
+            <span class="footer-link">תשתית ענן מאובטחת</span>
+            <span class="footer-link">שרתים בסטנדרט תעשייתי</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 Maintor Systems Ltd. כל הזכויות שמורות.</div>
+        <div>תחזוקה תעשייתית, יעילה בזמן אמת.</div>
       </div>
     </div>
   </footer>
 
+  <!-- Main JavaScript -->
   <script src="js/main.js"></script>
 </body>
+
 </html>

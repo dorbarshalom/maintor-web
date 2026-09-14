@@ -8,9 +8,14 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/styles.css" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23FF5722'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' fill='white' font-size='20' font-weight='800' font-family='sans-serif'>M</text></svg>" />
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="128x128" href="icons/favicon-128x128.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="icons/favicon-96x96.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16x16.png" />
+  <link rel="icon" type="image/ico" href="favicon.ico" />
 
   <!-- Internationalization scripts -->
   <script src="js/translations.js"></script>
@@ -127,22 +132,17 @@
   <!-- NAV -->
   <nav class="nav scrolled" id="main-nav">
     <div class="nav-inner">
-      <a href="/" class="nav-logo">
-        <div class="nav-logo-icon">M</div>
-        maintor<span class="nav-logo-dot">.</span>systems
+      <a href="/" class="nav-brand">
+        <img src="images/maintor-logo.svg" alt="מיינטור" class="nav-logo-img" height="32" />
       </a>
       <ul class="nav-links">
         <li><a href="features.html" class="nav-link" style="color: var(--white);" data-i18n="nav-features">מאפיינים</a></li>
         <li><a href="industries.html" class="nav-link" data-i18n="nav-industries">תעשיות</a></li>
-        <li><a href="pricing.html" class="nav-link" data-i18n="nav-pricing">מחירון</a></li>
+        <li><a href="index.html#demo" class="nav-link">תיאום דמו</a></li>
         <li><a href="index.html#comparison" class="nav-link" data-i18n="nav-compare">השוואה</a></li>
       </ul>
-      <a href="https://app.maintor.systems?utm_source=site" class="btn btn-primary nav-cta btn-sm" data-i18n="nav-cta">בקש גישה מוקדמת</a>
-
-      <div class="lang-switcher">
-        <button class="lang-switcher-btn" data-lang="he">עב</button>
-        <button class="lang-switcher-btn" data-lang="en">EN</button>
-      </div>
+      <a href="index.html#demo" class="btn btn-primary nav-cta btn-sm">תאמו דמו</a>
+      <a href="https://app.maintor.systems?utm_source=site" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">כניסה למערכת</a>
 
       <button class="nav-hamburger" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-menu">
         <span></span><span></span><span></span>
@@ -151,8 +151,8 @@
     <div class="mobile-menu" id="mobile-menu">
       <a href="features.html" class="nav-link" data-i18n="nav-features">מאפיינים</a>
       <a href="industries.html" class="nav-link" data-i18n="nav-industries">תעשיות</a>
-      <a href="pricing.html" class="nav-link" data-i18n="nav-pricing">מחירון</a>
-      <a href="https://app.maintor.systems?utm_source=site" class="btn btn-primary" data-i18n="nav-cta">בקש גישה מוקדמת</a>
+      <a href="index.html#demo" class="nav-link">תיאום דמו</a>
+      <a href="index.html#demo" class="btn btn-primary">תאמו דמו</a>
       <div class="mobile-lang-switcher">
         <div class="lang-switcher">
           <button class="lang-switcher-btn" data-lang="he">עב</button>
@@ -177,7 +177,7 @@
         </p>
         <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 32px;">
           <a href="https://app.maintor.systems?utm_source=site" class="btn btn-primary btn-lg" data-i18n="btn-early-access">בקש גישה מוקדמת</a>
-          <a href="pricing.html" class="btn btn-secondary btn-lg" data-i18n="nav-pricing">מחירון</a>
+          <a href="index.html#demo" class="btn btn-primary btn-lg">תיאום דמו והצעת מחיר</a>
         </div>
       </div>
     </div>
@@ -425,8 +425,7 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <div class="footer-brand-logo">
-            <div class="nav-logo-icon">M</div>
-            maintor<span class="nav-logo-dot">.</span>systems
+            <img src="images/maintor-logo-white.svg" alt="מיינטור" class="nav-logo-img" height="30" />
           </div>
           <p class="footer-brand-desc" data-i18n="foot-desc">Cloud-native CMMS for mid-market and enterprise industrial operations.</p>
         </div>
@@ -434,7 +433,7 @@
           <div class="footer-col-title" data-i18n="foot-col-prod">Product</div>
           <div class="footer-links">
             <a href="features.html" class="footer-link" data-i18n="nav-features">Features</a>
-            <a href="pricing.html" class="footer-link" data-i18n="nav-pricing">Pricing</a>
+            <a href="index.html#demo" class="footer-link">תיאום דמו</a>
             <a href="index.html#comparison" class="footer-link" data-i18n="nav-compare">Compare</a>
           </div>
         </div>

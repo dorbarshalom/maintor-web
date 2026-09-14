@@ -5,137 +5,158 @@
 (function () {
   'use strict';
 
-  // ── Sticky nav scroll effect ────────────────────────────────────
+  // ── 1. Sticky Nav Scroll Effect ─────────────────────────────────
   const nav = document.getElementById('main-nav');
   if (nav) {
-    const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 24);
+    const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 20);
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
   }
 
-  // ── Mobile menu ─────────────────────────────────────────────────
-  const hamburger = document.querySelector('.nav-hamburger');
+  // ── 2. Mobile Menu Toggle ───────────────────────────────────────
+  const hamburger = document.getElementById('nav-hamburger');
   const mobileMenu = document.getElementById('mobile-menu');
   if (hamburger && mobileMenu) {
     hamburger.addEventListener('click', () => {
       const isOpen = mobileMenu.classList.toggle('open');
       hamburger.setAttribute('aria-expanded', isOpen);
     });
-    // Close on outside click
+
+    // Close mobile menu on outside click
     document.addEventListener('click', (e) => {
-      if (!nav.contains(e.target)) mobileMenu.classList.remove('open');
+      if (!nav.contains(e.target)) {
+        mobileMenu.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+      }
     });
+
     // Close on link click
     mobileMenu.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+      });
     });
   }
 
-  // ── Scroll-triggered animations ─────────────────────────────────
-  const animatedEls = document.querySelectorAll('.animate-on-scroll');
-  if (animatedEls.length && 'IntersectionObserver' in window) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-          }
-        });
-      },
-      { threshold: 0.1, rootMargin: '0px 0px -32px 0px' }
-    );
-    animatedEls.forEach(el => observer.observe(el));
-  } else {
-    // Fallback: show all immediately
-    animatedEls.forEach(el => el.classList.add('visible'));
-  }
-
-  // ── Animated stat counters ──────────────────────────────────────
-  const counterEls = document.querySelectorAll('.counter');
-  if (counterEls.length && 'IntersectionObserver' in window) {
-    const counterObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach(entry => {
-          if (!entry.isIntersecting) return;
-          const el = entry.target;
-          const target = parseFloat(el.dataset.target);
-          const isFloat = el.dataset.float === 'true' || (target % 1 !== 0);
-          const duration = 1600;
-          const startTime = performance.now();
-
-          const tick = (now) => {
-            const elapsed = Math.min(now - startTime, duration);
-            const progress = elapsed / duration;
-            // Ease out cubic
-            const eased = 1 - Math.pow(1 - progress, 3);
-            const current = target * eased;
-            el.textContent = isFloat ? current.toFixed(1) : Math.floor(current);
-            if (progress < 1) {
-              requestAnimationFrame(tick);
-            } else {
-              el.textContent = isFloat ? target.toFixed(1) : Math.floor(target);
-            }
-          };
-          requestAnimationFrame(tick);
-          counterObserver.unobserve(el);
-        });
-      },
-      { threshold: 0.6 }
-    );
-    counterEls.forEach(el => counterObserver.observe(el));
-  }
-
-  // ── Live downtime timer ─────────────────────────────────────────
-  const timerEl = document.querySelector('.breakdown-timer-val');
-  if (timerEl) {
-    // Start from a plausible ongoing breakdown time (47m 23s)
-    let totalSeconds = 47 * 60 + 23;
-    const pad = (n) => String(n).padStart(2, '0');
-    const updateTimer = () => {
-      totalSeconds++;
-      const h = pad(Math.floor(totalSeconds / 3600));
-      const m = pad(Math.floor((totalSeconds % 3600) / 60));
-      const s = pad(totalSeconds % 60);
-      timerEl.textContent = `${h}:${m}:${s}`;
-    };
-    setInterval(updateTimer, 1000);
-  }
-
-  // ── Smooth scroll for anchor links ──────────────────────────────
+  // ── 3. Smooth Scroll For Anchor Links ───────────────────────────
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', (e) => {
-      const targetId = anchor.getAttribute('href').slice(1);
-      if (!targetId) return;
-      const target = document.getElementById(targetId);
-      if (target) {
+      const href = anchor.getAttribute('href');
+      if (!href || href === '#') return;
+
+      const targetId = href.slice(1);
+      const targetEl = document.getElementById(targetId);
+      if (targetEl) {
         e.preventDefault();
         const navHeight = nav ? nav.offsetHeight : 0;
-        const top = target.getBoundingClientRect().top + window.scrollY - navHeight - 16;
-        window.scrollTo({ top, behavior: 'smooth' });
+        const targetTop = targetEl.getBoundingClientRect().top + window.scrollY - navHeight - 16;
+        window.scrollTo({ top: targetTop, behavior: 'smooth' });
       }
     });
   });
 
-  // ── Active nav link highlight ────────────────────────────────────
+  // ── 4. Active Nav Link Intersection Observer ─────────────────────
   const sections = document.querySelectorAll('section[id]');
   const navLinks = document.querySelectorAll('.nav-link[href^="#"]');
-  if (sections.length && navLinks.length) {
+  if (sections.length && navLinks.length && 'IntersectionObserver' in window) {
     const sectionObserver = new IntersectionObserver(
       (entries) => {
         entries.forEach(entry => {
           if (entry.isIntersecting) {
+            const id = entry.target.id;
             navLinks.forEach(link => {
-              link.classList.toggle(
-                'active',
-                link.getAttribute('href') === '#' + entry.target.id
-              );
+              link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
             });
           }
         });
       },
-      { rootMargin: '-30% 0px -60% 0px' }
+      { rootMargin: '-25% 0px -65% 0px' }
     );
     sections.forEach(s => sectionObserver.observe(s));
+  }
+
+  // ── 5. FAQ Accordion Interaction ────────────────────────────────
+  const faqQuestions = document.querySelectorAll('.faq-question');
+  faqQuestions.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const faqItem = btn.closest('.faq-item');
+      if (!faqItem) return;
+
+      const isOpen = faqItem.classList.contains('open');
+
+      // Optional: close other open items for cleaner accordion
+      document.querySelectorAll('.faq-item.open').forEach(item => {
+        if (item !== faqItem) {
+          item.classList.remove('open');
+          const qBtn = item.querySelector('.faq-question');
+          if (qBtn) qBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      faqItem.classList.toggle('open', !isOpen);
+      btn.setAttribute('aria-expanded', String(!isOpen));
+    });
+  });
+
+  // ── 6. Demo Booking & Lead Capture Form ─────────────────────────
+  const demoForm = document.getElementById('demo-form');
+  const successBanner = document.getElementById('form-success-banner');
+  const submitBtn = document.getElementById('demo-submit-btn');
+
+  if (demoForm) {
+    demoForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const fullName = document.getElementById('full-name')?.value.trim();
+      const companyName = document.getElementById('company-name')?.value.trim();
+      const phone = document.getElementById('phone')?.value.trim();
+      const email = document.getElementById('email')?.value.trim();
+      const industry = document.getElementById('industry')?.value || 'Not specified';
+      const teamSize = document.getElementById('team-size')?.value || 'Not specified';
+
+      if (!fullName || !companyName || !phone || !email) {
+        alert('אנא מלאו את כל שדות החובה המסומנים בכוכבית (*)');
+        return;
+      }
+
+      // Indicate loading state
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.querySelector('span').textContent = 'שולח פרטים...';
+      }
+
+      // Simulate webhook submission / record storage
+      setTimeout(() => {
+        // Store lead in localStorage as fallback
+        try {
+          const leads = JSON.parse(localStorage.getItem('maintor_leads') || '[]');
+          leads.push({
+            fullName,
+            companyName,
+            phone,
+            email,
+            industry,
+            teamSize,
+            timestamp: new Date().toISOString()
+          });
+          localStorage.setItem('maintor_leads', JSON.stringify(leads));
+        } catch (err) {
+          console.warn('Could not save lead to localStorage', err);
+        }
+
+        // Show success banner
+        if (successBanner) {
+          successBanner.style.display = 'block';
+        }
+
+        if (submitBtn) {
+          submitBtn.style.display = 'none';
+        }
+
+        demoForm.reset();
+      }, 700);
+    });
   }
 
 })();

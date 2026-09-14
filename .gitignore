@@ -1,0 +1,14 @@
+# Credentials & Secrets
+service-account-key.json
+*.key
+*.pem
+.env
+.env.*
+!.env.example
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Cache & Build
+.firebase/
