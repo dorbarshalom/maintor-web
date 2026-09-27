@@ -102,33 +102,63 @@
   // ── 6. Demo Booking & Lead Capture Form ─────────────────────────
   const demoForm = document.getElementById('demo-form');
   const successBanner = document.getElementById('form-success-banner');
+  const errorBanner = document.getElementById('form-error-banner');
   const submitBtn = document.getElementById('demo-submit-btn');
 
   if (demoForm) {
-    demoForm.addEventListener('submit', (e) => {
+    demoForm.addEventListener('submit', async (e) => {
       e.preventDefault();
 
       const fullName = document.getElementById('full-name')?.value.trim();
       const companyName = document.getElementById('company-name')?.value.trim();
       const phone = document.getElementById('phone')?.value.trim();
       const email = document.getElementById('email')?.value.trim();
-      const industry = document.getElementById('industry')?.value || 'Not specified';
-      const teamSize = document.getElementById('team-size')?.value || 'Not specified';
+      const gotcha = document.getElementById('form-gotcha')?.value.trim();
 
       if (!fullName || !companyName || !phone || !email) {
         alert('אנא מלאו את כל שדות החובה המסומנים בכוכבית (*)');
         return;
       }
 
+      // Hide any previous messages
+      if (successBanner) successBanner.style.display = 'none';
+      if (errorBanner) errorBanner.style.display = 'none';
+
       // Indicate loading state
+      const btnSpan = submitBtn?.querySelector('span');
+      const originalBtnText = btnSpan?.textContent || 'תיאום הדגמה וקבלת הצעה';
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.querySelector('span').textContent = 'שולח פרטים...';
+        if (btnSpan) btnSpan.textContent = 'שולח פרטים...';
       }
 
-      // Simulate webhook submission / record storage
-      setTimeout(() => {
-        // Store lead in localStorage as fallback
+      const isLocal = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+      const apiUrl = isLocal
+        ? 'http://localhost:8080/v1/public/leads'
+        : 'https://api.maintor.systems/v1/public/leads';
+
+      try {
+        const response = await fetch(apiUrl, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            fullName,
+            companyName,
+            phone,
+            email,
+            _gotcha: gotcha || ''
+          })
+        });
+
+        const result = await response.json().catch(() => ({}));
+
+        if (!response.ok || !result.success) {
+          throw new Error(result.message || 'Submission failed');
+        }
+
+        // Store lead in localStorage as local cache
         try {
           const leads = JSON.parse(localStorage.getItem('maintor_leads') || '[]');
           leads.push({
@@ -136,8 +166,6 @@
             companyName,
             phone,
             email,
-            industry,
-            teamSize,
             timestamp: new Date().toISOString()
           });
           localStorage.setItem('maintor_leads', JSON.stringify(leads));
@@ -155,7 +183,20 @@
         }
 
         demoForm.reset();
-      }, 700);
+
+      } catch (err) {
+        console.error('Lead submission failed:', err);
+        if (errorBanner) {
+          errorBanner.style.display = 'block';
+        } else {
+          alert('אירעה שגיאה בשליחת הטופס. אנא נסו שוב או צרו עמנו קשר.');
+        }
+
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          if (btnSpan) btnSpan.textContent = originalBtnText;
+        }
+      }
     });
   }
 

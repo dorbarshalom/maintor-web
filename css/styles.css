@@ -1288,6 +1288,19 @@ section {
   margin-top: 16px;
 }
 
+.form-error-banner {
+  display: none;
+  background: var(--status-breakdown-bg);
+  border: 1px solid var(--status-breakdown-border);
+  color: var(--status-breakdown-text);
+  border-radius: var(--radius-sm);
+  padding: 16px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 600;
+  margin-top: 16px;
+}
+
 /* ================================================================
    FAQ SECTION
    ================================================================ */
