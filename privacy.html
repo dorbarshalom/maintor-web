@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>מדיניות פרטיות — מיינטור (Maintor.systems)</title>
+  <meta name="description"
+    content="מדיניות הפרטיות של אתר מיינטור (maintor.systems) ומערכת ה-CMMS התעשייתית (app.maintor.systems), בהתאם לחוק הגנת הפרטיות ותיקון 13." />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="מדיניות פרטיות — מיינטור" />
+  <meta property="og:description"
+    content="כיצד מיינטור אוספת, מעבדת, מאבטחת ושומרת מידע אישי באתר ובמערכת." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://maintor.systems/privacy.html" />
+
+  <!-- Google Fonts: Google Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap"
+    rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css?v=1.2" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="128x128" href="icons/favicon-128x128.png" />
+  <link rel="icon" type="image/png" sizes="96x96" href="icons/favicon-96x96.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16x16.png" />
+  <link rel="icon" type="image/ico" href="favicon.ico" />
+</head>
+
+<body>
+
+  <!-- ================================================================
+    HEADER & STICKY NAVIGATION
+  ================================================================ -->
+  <header class="nav" id="main-nav">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="index.html" class="nav-brand" aria-label="מיינטור דף הבית">
+          <img src="images/maintor-logo.svg" alt="מיינטור" class="nav-logo-img" height="32" />
+        </a>
+
+        <nav aria-label="תפריט ראשי">
+          <ul class="nav-links">
+            <li><a href="index.html#capabilities" class="nav-link">יכולות המערכת</a></li>
+            <li><a href="index.html#faq" class="nav-link">שאלות נפוצות</a></li>
+            <li><a href="terms.html" class="nav-link">תנאי שימוש</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="index.html#demo" class="btn btn-primary btn-sm">תאמו דמו</a>
+          <a href="https://app.maintor.systems?utm_source=site" class="btn btn-secondary btn-sm" target="_blank"
+            rel="noopener">כניסה למערכת</a>
+
+          <button class="nav-hamburger" id="nav-hamburger" aria-label="פתח תפריט מובייל" aria-expanded="false"
+            aria-controls="mobile-menu">
+            <span></span>
+            <span></span>
+            <span></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu">
+      <a href="index.html" class="nav-link">דף הבית</a>
+      <a href="index.html#capabilities" class="nav-link">יכולות המערכת</a>
+      <a href="index.html#faq" class="nav-link">שאלות נפוצות</a>
+      <a href="terms.html" class="nav-link">תנאי שימוש</a>
+      <a href="https://app.maintor.systems?utm_source=site" class="btn btn-secondary" target="_blank"
+        rel="noopener">כניסה למערכת</a>
+      <a href="index.html#demo" class="btn btn-primary">תאמו דמו והצעת מחיר</a>
+    </div>
+  </header>
+
+  <main class="legal-page">
+    <div class="container">
+      <header class="legal-header">
+        <a href="index.html" class="legal-back-link">→ חזרה לדף הבית</a>
+        <h1 class="legal-title">מדיניות פרטיות</h1>
+        <div class="legal-meta">
+          <span><strong>עדכון אחרון:</strong> 25 בדצמבר 2026</span>
+          <span><strong>בעל השליטה במאגר:</strong> דור בר שלום (עוסק פטור) — מיינטור (<span class="legal-ltr">Maintor.systems</span>)</span>
+        </div>
+        <p class="legal-intro">
+          אנו במיינטור מכבדים את פרטיות המשתמשים ומחויבים להגן על המידע האישי הנמסר לנו או המעובד דרכנו. מדיניות זו מפרטת באופן שקוף וברור איזה מידע אנו אוספים באתר <span class="legal-ltr">maintor.systems</span> ובמערכת <span class="legal-ltr">app.maintor.systems</span>, לאילו מטרות אנו משתמשים בו, עם מי אנו משתפים אותו ומהן זכויותיכם לפי <strong>חוק הגנת הפרטיות, התשמ"א-1981 (כולל תיקון 13)</strong> והתקנות שמכוחו.
+        </p>
+      </header>
+
+      <article class="legal-card">
+        <nav class="legal-toc" aria-label="תוכן עניינים">
+          <div class="legal-toc-title">תוכן עניינים</div>
+          <ol class="legal-toc-list">
+            <li><a href="#controller">זהות בעל השליטה ופרטי קשר</a></li>
+            <li><a href="#roles">אבחנה בין בעל שליטה למחזיק</a></li>
+            <li><a href="#data-collected">איזה מידע אנו אוספים</a></li>
+            <li><a href="#purposes">מטרות השימוש במידע</a></li>
+            <li><a href="#voluntary">חובת מסירת המידע והשלכות אי-מסירה</a></li>
+            <li><a href="#processors">שיתוף מידע וספקי שירות (צדדים שלישיים)</a></li>
+            <li><a href="#cross-border">העברת מידע מחוץ לישראל</a></li>
+            <li><a href="#cookies">עוגיות ואחסון מקומי בדפדפן</a></li>
+            <li><a href="#security-retention">אבטחת מידע ותקופות שמירה</a></li>
+            <li><a href="#rights">זכויותיכם בנוגע למידע האישי</a></li>
+            <li><a href="#marketing">דיוור ישיר והודעות תפעוליות</a></li>
+            <li><a href="#minors">קטינים</a></li>
+            <li><a href="#updates">עדכונים למדיניות ופנייה אלינו</a></li>
+          </ol>
+        </nav>
+
+        <section class="legal-section" id="controller">
+          <h2>1. זהות בעל השליטה ופרטי קשר</h2>
+          <p>
+            האתר <span class="legal-ltr">maintor.systems</span> ומערכת מיינטור (<span class="legal-ltr">app.maintor.systems</span>) מופעלים על ידי <strong>דור בר שלום (עוסק פטור)</strong>, קדיה מולודובסקי 5, פתח תקווה, ישראל.
+          </p>
+          <p>
+            בכל שאלה או בקשה בנושא פרטיות, עיון, תיקון או מחיקת מידע, ניתן לפנות לכתובת הדוא״ל: <a href="mailto:maintor.systems@gmail.com"><span class="legal-ltr">maintor.systems@gmail.com</span></a>.
+          </p>
+        </section>
+
+        <section class="legal-section" id="roles">
+          <h2>2. אבחנה בין בעל שליטה למחזיק</h2>
+          <p>בהתאם לאופי הפעילות של מיינטור כפלטפורמת <span class="legal-ltr">B2B SaaS</span>:</p>
+          <ul>
+            <li><strong>בעל שליטה במאגר המידע (<span class="legal-ltr">Controller</span>):</strong> לגבי מידע של מבקרי האתר, פניות מטופס תיאום ההדגמה, אנשי קשר עסקיים, נתוני חשבון וחיוב, ונתוני ניתוח ושימוש בסיסיים לצורך תפעול ואבטחת השירות.</li>
+            <li><strong>מחזיק / מעבד מידע (<span class="legal-ltr">Processor</span>):</strong> לגבי מידע אישי ותפעולי של עובדים, טכנאים וקבלנים שלקוחות עסקיים מעלים או מנהלים בתוך מערכת מיינטור (כגון כרטיסי תקלה, תיעוד שעות עבודה, תמונות שטח וקישורי קבלנים). במקרים אלה הלקוח העסקי הוא בעל השליטה במאגר, ואנו מעבדים את המידע עבורו ובהתאם להנחיותיו.</li>
+          </ul>
+        </section>
+
+        <section class="legal-section" id="data-collected">
+          <h2>3. איזה מידע אנו אוספים</h2>
+          <h3>א. באתר השיווקי (<span class="legal-ltr">maintor.systems</span>)</h3>
+          <ul>
+            <li><strong>פרטי פנייה מטופס תיאום דמו:</strong> שם מלא, שם המפעל או הארגון, מספר טלפון וכתובת דוא״ל עבודה. בנוסף, הטופס כולל שדה חבוי למניעת ספאם (<span class="legal-ltr">honeypot</span>).</li>
+            <li><strong>מידע טכני ויומני שרת:</strong> כתובת <span class="legal-ltr">IP</span>, סוג דפדפן, מערכת הפעלה, סוג מכשיר, שפה מועדפת, עמודים נצפים וזמני גישה לצורך אבטחה ותפעול תקין.</li>
+          </ul>
+          <h3>ב. במערכת מיינטור (<span class="legal-ltr">app.maintor.systems</span>)</h3>
+          <ul>
+            <li><strong>פרטי חשבון ומשתמש:</strong> שם מלא, כתובת דוא״ל, מספר טלפון נייד (לרבות לשליחת התראות וואטסאפ), תפקיד והרשאות, ושיוך לארגון/אתר.</li>
+            <li><strong>נתונים תפעוליים שהלקוח מעלה:</strong> מבנה אתרים וקווי ייצור, רשימות נכסים וחלפים, קובצי <span class="legal-ltr">Excel</span> מיובאים, כרטיסי תקלה ואחזקה מונעת, צ'קליסטים, תמונות המצולמות בשטח, רישומי שעות עבודה, יומן פעילות (<span class="legal-ltr">Audit Trail</span>) וקשרי עבודה עם קבלנים חיצוניים.</li>
+            <li><strong>נתוני שימוש ומוצר (<span class="legal-ltr">Analytics</span>):</strong> אירועי שימוש בתכונות המערכת ודפוסי אינטראקציה הנאספים באמצעות <span class="legal-ltr">Mixpanel</span> לצורך שיפור ביצועים, חוויית משתמש ואיתור תקלות.</li>
+          </ul>
+        </section>
+
+        <section class="legal-section" id="purposes">
+          <h2>4. מטרות השימוש במידע</h2>
+          <p>אנו משתמשים במידע האישי אך ורק למטרות הבאות:</p>
+          <ul>
+            <li>מענה לפנייתכם, תיאום שיחת הדגמה, והכנת הצעת מחיר מותאמת אישית.</li>
+            <li>הפעלה, אספקה, תחזוקה ותמיכה שוטפת במערכת מיינטור ובניהול חשבונות משתמשים והרשאות.</li>
+            <li>שליחת התראות תפעוליות בזמן אמת בוואטסאפ ודוא״ל (כגון פתיחת תקלות שבר, שיוך משימות ועדכוני מערכת).</li>
+            <li>ניתוח ושיפור ביצועי המוצר, חוויית המשתמש ומהירות התגובה (באמצעות <span class="legal-ltr">Mixpanel</span>).</li>
+            <li>מניעת ספאם, הונאה וניסיונות גישה בלתי מורשית, והגנה על אבטחת האתר והמערכת.</li>
+            <li>עמידה בהוראות הדין, דרישות רגולטוריות, חשבונאות והגנה על זכויותינו המשפטיות.</li>
+          </ul>
+        </section>
+
+        <section class="legal-section" id="voluntary">
+          <h2>5. חובת מסירת המידע והשלכות אי-מסירה</h2>
+          <p>
+            <strong>אינכם מחויבים על פי חוק</strong> למסור לנו מידע אישי. מסירת המידע נעשית מרצונכם החופשי ובהסכמתכם. עם זאת, אי-מסירת פרטי חובה בטופס הדמו (שם מלא, שם ארגון, טלפון ודוא״ל) תמנע מאיתנו לחזור אליכם ולתאם הדגמה או לספק הצעת מחיר. באופן דומה, מסירת פרטי משתמש נדרשת לצורך פתיחת חשבון וגישה למערכת, ומסירת מספר טלפון נדרשת לקבלת התראות וואטסאפ.
+          </p>
+        </section>
+
+        <section class="legal-section" id="processors">
+          <h2>6. שיתוף מידע וספקי שירות (צדדים שלישיים)</h2>
+          <p>
+            <strong>אנו לא מוכרים את המידע האישי שלכם.</strong> אנו משתפים מידע במידה המינימלית הנדרשת עם ספקי תשתית ושירות המסייעים לנו להפעיל את האתר והמערכת (הפועלים תחת התחייבויות סודיות ואבטחת מידע), וכן במקרים המפורטים להלן:
+          </p>
+
+          <div class="legal-table-wrap">
+            <table class="legal-table">
+              <thead>
+                <tr>
+                  <th>ספק / גורם</th>
+                  <th>מטרת העיבוד</th>
+                  <th>מידע שעשוי לעבור</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><span class="legal-ltr">Google Cloud Platform (GCP)</span></td>
+                  <td>תשתית ענן, אירוח השרתים, בסיסי הנתונים ואחסון קבצים ותמונות</td>
+                  <td>נתוני פניות, חשבונות ונתוני מערכת תפעוליים</td>
+                </tr>
+                <tr>
+                  <td><span class="legal-ltr">Resend</span></td>
+                  <td>שליחת הודעות דוא״ל תפעוליות ועדכונים על פניות מטופס הדמו</td>
+                  <td>כתובת דוא״ל, שם ותוכן הודעת המערכת/הפנייה</td>
+                </tr>
+                <tr>
+                  <td><span class="legal-ltr">WapiSender</span> (<span class="legal-ltr">wapisender.com</span>)</td>
+                  <td>שליחת התראות וואטסאפ תפעוליות בזמן אמת</td>
+                  <td>מספר טלפון של הנמען ותוכן ההתראה/קישור לכרטיס תקלה</td>
+                </tr>
+                <tr>
+                  <td><span class="legal-ltr">Mixpanel</span></td>
+                  <td>ניתוח שימוש ושיפור המוצר וחוויית המשתמש</td>
+                  <td>נתוני אינטראקציה, אירועי שימוש ומזהים טכניים</td>
+                </tr>
+                <tr>
+                  <td><span class="legal-ltr">Google Fonts</span></td>
+                  <td>טעינת גופנים באתר השיווקי ובדפי המדיניות</td>
+                  <td>נתונים טכניים בסיסיים של הדפדפן וכתובת <span class="legal-ltr">IP</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p>בנוסף, אנו עשויים לשתף מידע במקרים הבאים:</p>
+          <ul>
+            <li><strong>קבלנים חיצוניים שהלקוח הזמין:</strong> במנגנון שיתוף פעולה חוצה-ארגונים (<span class="legal-ltr">Account-to-Account</span>), מידע הרלוונטי לאתרים ולמשימות משותפות יוצג לקבלן שהלקוח בחר להזמין.</li>
+            <li><strong>דרישה חוקית או צו בית משפט:</strong> כאשר הדבר נדרש על פי דין, צו שיפוטי, או לשם הגנה על זכויות, בטיחות או מניעת הונאה.</li>
+            <li><strong>שינוי מבני או מכירת פעילות:</strong> בכפוף לכך שהגורם הנעבר יקבל על עצמו את ההתחייבויות שבמדיניות פרטיות זו.</li>
+          </ul>
+        </section>
+
+        <section class="legal-section" id="cross-border">
+          <h2>7. העברת מידע מחוץ לישראל</h2>
+          <p>
+            חלק מספקי השירות והתשתית שבהם אנו משתמשים (לרבות <span class="legal-ltr">GCP</span>, <span class="legal-ltr">Resend</span>, <span class="legal-ltr">Mixpanel</span> ו-<span class="legal-ltr">WapiSender</span>) עשויים לאחסן או לעבד מידע בשרתים הממוקמים מחוץ לגבולות מדינת ישראל (כגון באירופה או בארצות הברית).
+          </p>
+          <p>
+            העברה כזו מתבצעת בהתאם ל<strong>תקנות הגנת הפרטיות (העברת מידע אל מאגרי מידע שמחוץ לגבולות המדינה), התשס"א-2001</strong>, ותוך נקיטת אמצעי אבטחה והתקשרות חוזיים מקובלים (כגון מדינות בעלות רמת הגנה תואמת, הסכמי עיבוד מידע ותקני אבטחה בינלאומיים).
+          </p>
+        </section>
+
+        <section class="legal-section" id="cookies">
+          <h2>8. עוגיות ואחסון מקומי בדפדפן</h2>
+          <p>
+            אנו משתמשים בעוגיות (<span class="legal-ltr">Cookies</span>) ובאחסון מקומי בדפדפן (<span class="legal-ltr">localStorage</span>) במידה המצומצמת הנדרשת לתפקוד תקין של האתר והמערכת:
+          </p>
+          <ul>
+            <li><strong>אתר השיווק (<span class="legal-ltr">maintor.systems</span>):</strong> נכון למועד עדכון זה, איננו מטמיעים פיקסלים פרסומיים או עוגיות מעקב פרסומיות של צד שלישי.</li>
+            <li><strong>במערכת (<span class="legal-ltr">app.maintor.systems</span>):</strong> עוגיות ואחסון מקומי פונקציונליים לצורך ניהול הפעלת המשתמש (אימות התחברות והעדפות), וכן מנגנוני מדידה בסיסיים של <span class="legal-ltr">Mixpanel</span> לצורך ניתוח שימוש ושיפור השירות.</li>
+          </ul>
+          <p>
+            באפשרותכם לחסום או למחוק עוגיות ואחסון מקומי בכל עת דרך הגדרות הדפדפן שלכם; ייתכן שחלק מתפקודי המערכת לא יפעלו באופן מיטבי במצב זה.
+          </p>
+        </section>
+
+        <section class="legal-section" id="security-retention">
+          <h2>9. אבטחת מידע ותקופות שמירה</h2>
+          <h3>אבטחת מידע</h3>
+          <p>
+            אנו נוקטים אמצעי אבטחה טכניים וארגוניים מקובלים בהתאם ל<strong>תקנות הגנת הפרטיות (אבטחת מידע), התשע"ז-2017</strong>, לרבות תקשורת מוצפנת בתקן <span class="legal-ltr">HTTPS/TLS</span>, בקרות גישה והפרדת הרשאות בין ארגונים ואתרים, תשתית ענן מאובטחת של <span class="legal-ltr">GCP</span> ומניעת שליחת ספאם בטפסים. יחד עם זאת, אין באפשרותנו להבטיח חסינות מוחלטת מפני פריצה, גישה בלתי מורשית או תקלה במערכות מקוונות.
+          </p>
+          <h3>תקופות שמירה</h3>
+          <ul>
+            <li><strong>פניות מטופס תיאום דמו:</strong> נשמרות כל עוד הדבר נדרש לטיפול בפנייה, להמשך קשר עסקי רלוונטי או עד לבקשת מחיקה מצד הפונה, ועד 24 חודשים מהאינטראקציה האחרונה אם לא הבשילה התקשרות.</li>
+            <li><strong>נתוני חשבון ונתונים תפעוליים במערכת:</strong> נשמרים למשך תקופת ההתקשרות הפעילה עם הלקוח. לאחר סיום ההתקשרות יינתן חלון זמן סביר של 30 יום לייצוא הנתונים, ולאחריו יימחקו או יעברו אנונימיזציה, למעט עותקים בגיבויים מוצפנים או מידע הנדרש לשמירה על פי דין (כגון מסמכים חשבונאיים).</li>
+            <li><strong>יומני אבטחה ותפעול:</strong> נשמרים לתקופה סבירה לצורך אבטחת מידע, איתור תקלות ומניעת שימוש לרעה.</li>
+          </ul>
+        </section>
+
+        <section class="legal-section" id="rights">
+          <h2>10. זכויותיכם בנוגע למידע האישי</h2>
+          <p>בהתאם לחוק הגנת הפרטיות, התשמ"א-1981 (כולל תיקון 13), עומדות לכם הזכויות הבאות ביחס למידע אישי עליכם המוחזק אצלנו כבעל שליטה:</p>
+          <ul>
+            <li><strong>זכות עיון:</strong> לבקש לעיין במידע האישי המוחזק עליכם ולקבל עותק ממנו.</li>
+            <li><strong>זכות תיקון ומחיקה:</strong> אם גיליתם שהמידע אינו נכון, שלם, ברור או מעודכן, לבקש את תיקונו או את מחיקתו (בכפוף לחובות שמירה על פי דין).</li>
+            <li><strong>זכות הסרה מדיוור ישיר:</strong> לדרוש בכל עת להסיר את פרטיכם מרשימות דיוור שיווקי, ככל שאתם נכללים בהן.</li>
+          </ul>
+          <p>
+            למימוש זכויות אלה, שלחו פנייה בצירוף פרטים מספיקים לזיהויכם לכתובת <a href="mailto:maintor.systems@gmail.com"><span class="legal-ltr">maintor.systems@gmail.com</span></a>. אנו נעשה כל מאמץ להשיב ולטפל בבקשה בהקדם ובתוך המועדים הקבועים בחוק. אם מדובר במידע שאנו מעבדים כ<strong>מחזיק</strong> עבור לקוח עסקי (למשל מקום העבודה שלכם), נפנה אתכם לגורם הרלוונטי באותו ארגון או נסייע לו לטפל בבקשה.
+          </p>
+        </section>
+
+        <section class="legal-section" id="marketing">
+          <h2>11. דיוור ישיר והודעות תפעוליות</h2>
+          <p>
+            פנייה דרך טופס תיאום הדגמה משמשת לצורך מענה לבקשתכם בלבד. לא נשלח אליכם הודעות פרסומיות ללא הסכמה מפורשת מראש בהתאם ל<strong>סעיף 30א לחוק התקשורת (בזק ושידורים), התשמ"ב-1982</strong>, ותוכלו לבקש הסרה בכל עת במייל חוזר או בפנייה לכתובת <a href="mailto:maintor.systems@gmail.com"><span class="legal-ltr">maintor.systems@gmail.com</span></a>.
+          </p>
+          <p>
+            התראות וואטסאפ והודעות דוא״ל הנשלחות בתוך המערכת (כגון התראות תקלה, הקצאת משימות ואישורי פעולה) הן הודעות תפעוליות ושירותיות הנדרשות לאספקת השירות, ואינן מהוות דיוור שיווקי.
+          </p>
+        </section>
+
+        <section class="legal-section" id="minors">
+          <h2>12. קטינים</h2>
+          <p>
+            האתר והמערכת מיועדים לשימוש עסקי ומקצועי בלבד ואינם מיועדים למי שטרם מלאו לו 18 שנים. איננו אוספים ביודעין מידע אישי מקטינים. אם נודע לכם כי קטין מסר לנו מידע אישי, אנא פנו אלינו כדי שנוכל למחוק אותו.
+          </p>
+        </section>
+
+        <section class="legal-section" id="updates">
+          <h2>13. עדכונים למדיניות ופנייה אלינו</h2>
+          <p>
+            אנו עשויים לעדכן מדיניות פרטיות זו מעת לעת כדי לשקף שינויים במוצר, בספקי התשתית או בדרישות הדין. הגרסה העדכנית תפורסם בעמוד זה בציון מועד העדכון האחרון בראשו. במקרה של שינוי מהותי, נמסור הודעה בולטת באתר או באמצעות דוא״ל למשתמשים רשומים.
+          </p>
+          <div class="legal-contact-box">
+            <div><strong>בעל השליטה במאגר / מפעיל השירות:</strong> דור בר שלום (עוסק פטור) — מיינטור (<span class="legal-ltr">Maintor.systems</span>)</div>
+            <div><strong>כתובת:</strong> קדיה מולודובסקי 5, פתח תקווה, ישראל</div>
+            <div><strong>דוא״ל לפניות פרטיות:</strong> <a href="mailto:maintor.systems@gmail.com"><span class="legal-ltr">maintor.systems@gmail.com</span></a></div>
+          </div>
+          <p style="margin-top: 12px; font-size: 14px; color: var(--coal-muted);">
+            כמו כן, עומדת לכם הזכות לפנות בתלונה לרשות להגנת הפרטיות בישראל בהתאם להוראות הדין.
+          </p>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <!-- ================================================================
+    FOOTER
+  ================================================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-brand" aria-label="מיינטור דף הבית">
+            <img src="images/maintor-logo-white.svg" alt="מיינטור" class="nav-logo-img" height="30" />
+          </a>
+          <p>
+            מערכת CMMS תעשייתית למהירות, שליטה בזמני השבתה ושיתוף פעולה חוצה-ארגונים עם קבלנים וספקי שירות.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="footer-title">ניווט מהיר</h4>
+          <div class="footer-links">
+            <a href="index.html#capabilities" class="footer-link">יכולות המערכת</a>
+            <a href="index.html#industries" class="footer-link">תעשיות נתמכות</a>
+            <a href="index.html#faq" class="footer-link">שאלות נפוצות</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-title">פעולות</h4>
+          <div class="footer-links">
+            <a href="index.html#demo" class="footer-link">תאמו דמו</a>
+            <a href="https://app.maintor.systems?utm_source=site" class="footer-link" target="_blank"
+              rel="noopener">כניסה למערכת</a>
+            <a href="index.html#capabilities" class="footer-link">התראות וואטסאפ</a>
+            <a href="index.html#demo" class="footer-link">קבלת הצעת מחיר</a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-title">תאימות ואבטחה</h4>
+          <div class="footer-links">
+            <span class="footer-link">תאימות מלאה ל-ISO / HACCP</span>
+            <span class="footer-link">תשתית ענן מאובטחת</span>
+            <span class="footer-link">שרתים בסטנדרט תעשייתי</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 מיינטור (Maintor.systems) — דור בר שלום. כל הזכויות שמורות.</div>
+        <div class="footer-legal">
+          <a href="terms.html">תנאי שימוש</a>
+          <span class="footer-legal-sep" aria-hidden="true">•</span>
+          <a href="privacy.html">מדיניות פרטיות</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>

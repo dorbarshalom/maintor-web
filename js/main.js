@@ -158,21 +158,6 @@
           throw new Error(result.message || 'Submission failed');
         }
 
-        // Store lead in localStorage as local cache
-        try {
-          const leads = JSON.parse(localStorage.getItem('maintor_leads') || '[]');
-          leads.push({
-            fullName,
-            companyName,
-            phone,
-            email,
-            timestamp: new Date().toISOString()
-          });
-          localStorage.setItem('maintor_leads', JSON.stringify(leads));
-        } catch (err) {
-          console.warn('Could not save lead to localStorage', err);
-        }
-
         // Show success banner
         if (successBanner) {
           successBanner.style.display = 'block';
